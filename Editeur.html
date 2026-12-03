@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éditeur de devis — Marbrerie FRIESS (maquette)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Geist,system-ui,sans-serif;color:#09090b}
+a{color:#09090b}a:hover{color:#3f3f46}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.btn-p,a.btn-p:hover{background:#18181b;color:#fafafa}.btn-o,a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}.btn-g{background:transparent;color:#09090b}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.in{height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+.in.err{border-color:#dc2626}
+.lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
+.card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}.tbl td{padding:10px 12px;border-bottom:1px solid #f4f4f5;vertical-align:top}
+.muted{color:#71717a}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="Main.html" style="font-weight:500;text-decoration:none">Devis</a><a href="Utilisateurs.html" style="color:#71717a;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<main style="max-width:1216px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+<a href="Main.html" class="muted" style="font-size:14px;text-decoration:none">← Mes devis</a>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600">Devis — M. NOM Prénom</h1>
+<span class="badge" style="background:#f4f4f5">Brouillon</span>
+<span class="badge" style="border:1px solid #e4e4e7;background:#fff">Référence Sage : vide avant transfert</span>
+<span style="flex:1"></span>
+<button class="btn btn-o">Dupliquer</button>
+<a class="btn btn-p" href="Recap.html">Récapitulatif →</a>
+</div>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+<section class="card" style="flex:999 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Client</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label class="lbl">Nom *<input class="in" value="M. NOM Prénom"></label>
+<label class="lbl">Téléphone<input class="in" value="03 89 00 00 00"></label>
+</div>
+<label class="lbl">Adresse<input class="in" value="23 rue des Poiriers, 68740 Fessenheim"></label>
+<label class="lbl">Objet<input class="in" value="Plan de travail"></label>
+</section>
+<section class="card" style="flex:1 1 340px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Pose, TVA et acompte</h2>
+<label class="lbl">Secteur de pose *<select class="in"><option>Mulhouse et alentours</option><option>Colmar et alentours</option><option>Strasbourg et alentours</option></select></label>
+<label class="lbl">TVA<select class="in"><option>10 %</option><option>20 %</option><option>Taux personnalisé…</option></select></label>
+<div style="display:flex;gap:8px;align-items:flex-end">
+<label class="lbl" style="flex:1">Acompte<input class="in" value="0,00"></label>
+<label class="lbl" style="width:90px"><span style="position:absolute;left:-9999px">Unité de l'acompte</span><select class="in"><option>€</option><option>%</option></select></label>
+</div>
+</section>
+</div>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Articles</h2>
+<a class="btn btn-o" href="Assistant.html">+ Ajouter un article</a>
+</div>
+<div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
+<table class="tbl">
+<thead><tr><th>#</th><th>Produit</th><th>Pièces</th><th>Options</th><th style="text-align:right">Montant HT</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong style="font-weight:500">Plan de travail</strong><br><span class="muted">Granit Noir Zimbabwe · Brossé · 2 cm</span></td><td>2 pièces<br><span class="muted">2,85 m²</span></td><td>5 ml de chants adoucis<br><span class="muted">Cuve par-dessous, plaque, perçage Ø 35</span></td><td style="text-align:right;white-space:nowrap">1 979,35 €</td><td style="white-space:nowrap"><a href="Assistant.html" style="font-weight:500">Modifier</a> <button class="btn btn-g" aria-label="Plus d'actions : dupliquer, supprimer" style="height:28px;padding:0 8px">···</button></td></tr>
+<tr style="background:#fef2f2"><td>2</td><td><strong style="font-weight:500">Plan de travail</strong><br><span class="muted">Grès Taj Mahal · 2 cm</span></td><td style="color:#b91c1c">Incomplet<br><span>Aucune pièce saisie</span></td><td class="muted">—</td><td style="text-align:right" class="muted">—</td><td style="white-space:nowrap"><a href="Assistant.html" style="font-weight:500">Compléter</a> <button class="btn btn-g" aria-label="Plus d'actions : dupliquer, supprimer" style="height:28px;padding:0 8px">···</button></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+<div style="flex:999 1 420px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+<span class="muted">Enregistré à 14:32 ✓</span>
+<span style="color:#b91c1c">1 article incomplet : exclu des totaux, totaux provisoires.</span>
+</div>
+<section class="card" style="flex:1 1 340px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="display:flex"><span class="muted" style="flex:1">Total HT</span><span>1 979,35 €</span></div>
+<div style="display:flex"><span class="muted" style="flex:1">TVA 10 %</span><span>197,93 €</span></div>
+<div style="display:flex"><span class="muted" style="flex:1">Total TTC</span><span>2 177,28 €</span></div>
+<div style="display:flex"><span class="muted" style="flex:1">Acompte</span><span>0,00 €</span></div>
+<div style="display:flex;font-size:16px;font-weight:600;padding-top:8px;border-top:1px solid #e4e4e7"><span style="flex:1">Net à payer (provisoire)</span><span>2 177,28 €</span></div>
+<details style="font-size:14px"><summary style="cursor:pointer;font-weight:500">Détail du calcul</summary>
+<div class="muted" style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+<span>Granit 2 cm : 2,851 m² × 300 € = 855,35 €</span>
+<span>Chants : 5 ml × 30 € = 150,00 €</span>
+<span>Découpes et perçage : 240 + 160 + 24 = 424,00 €</span>
+<span>Pose Mulhouse et alentours : 550,00 €</span>
+</div>
+</details>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

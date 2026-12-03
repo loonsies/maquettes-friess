@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration — Transferts Sage — Marbrerie FRIESS (maquette)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Geist,system-ui,sans-serif;color:#09090b}
+a{color:#09090b}a:hover{color:#3f3f46}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.btn-p,a.btn-p:hover{background:#18181b;color:#fafafa}.btn-o,a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}.btn-g{background:transparent;color:#09090b}
+.card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.tab{height:32px;padding:0 12px;border-radius:6px;border:0;font:500 14px Geist,system-ui,sans-serif;background:transparent;color:#71717a;cursor:pointer}.tab.on{background:#fff;color:#09090b;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}.tbl td{padding:10px 12px;border-bottom:1px solid #f4f4f5;vertical-align:middle}
+.side a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#3f3f46}.side a.on{background:#f4f4f5;color:#09090b;font-weight:500}
+.muted{color:#71717a}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="Main.html" style="color:#71717a;text-decoration:none">Devis</a><a href="Utilisateurs.html" style="font-weight:500;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+<nav class="side" aria-label="Administration" style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
+<a href="Utilisateurs.html">Utilisateurs</a><a href="Catalogue.html">Catalogue</a><a href="Tarifs.html">Tarifs</a><a href="Secteurs.html">Secteurs de pose</a><a href="Parametres.html">Paramètres</a><a href="Transferts.html" class="on">Transferts Sage</a><a href="Journal.html">Journal</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600;flex:1">Transferts Sage</h1>
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:14px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#16a34a"></span>Agent Sage connecté · dernier contact il y a 12 s</span>
+</div>
+<div role="tablist" style="display:inline-flex;gap:4px;background:#f4f4f5;padding:4px;border-radius:8px;align-self:flex-start">
+<button class="tab" role="tab">Tous</button><button class="tab" role="tab">En attente (1)</button><button class="tab on" role="tab" aria-selected="true">En erreur (1)</button><button class="tab" role="tab">Synchronisés</button>
+</div>
+<div class="card" style="padding:0;overflow-x:auto">
+<table class="tbl">
+<thead><tr><th>Devis</th><th>Révision</th><th>Demandé le</th><th>Statut</th><th>Réf. Sage</th><th style="width:100%">Message</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap">M. NOM Prénom<div class="muted">par [Partenaire A]</div></td><td>A</td><td style="white-space:nowrap">28/11/2026 16:02</td><td><span class="badge" style="background:#fef2f2;color:#b91c1c">En erreur</span></td><td class="muted">—</td><td>[Message d'erreur renvoyé par Sage, en clair pour l'utilisateur]</td><td><div style="display:flex;gap:12px;align-items:center;justify-content:flex-end;white-space:nowrap"><button class="btn btn-o" style="height:30px">Relancer</button><a href="Editeur.html" style="font-weight:500">Voir le devis</a></div></td></tr>
+<tr><td style="white-space:nowrap">Mme NOM Prénom<div class="muted">par Cyrille &amp; Léa</div></td><td>A</td><td style="white-space:nowrap">02/12/2026 10:41</td><td><span class="badge" style="background:#fff7ed;color:#9a3412">En attente</span></td><td class="muted">—</td><td class="muted">En file, en attente de l'agent.</td><td><div style="display:flex;gap:12px;align-items:center;justify-content:flex-end;white-space:nowrap;min-height:30px"><a href="Editeur.html" style="font-weight:500">Voir le devis</a></div></td></tr>
+<tr><td style="white-space:nowrap">SCI NOM<div class="muted">par Cyrille &amp; Léa</div></td><td>A</td><td style="white-space:nowrap">26/11/2026 09:15</td><td><span class="badge" style="background:#f0fdf4;color:#166534">Synchronisé</span></td><td>DE2601068</td><td class="muted">—</td><td><div style="display:flex;gap:12px;align-items:center;justify-content:flex-end;white-space:nowrap;min-height:30px"><a href="Editeur.html" style="font-weight:500">Voir le devis</a></div></td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+</div>
+</body>
+</html>
