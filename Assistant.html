@@ -1,167 +1,310 @@
 <!doctype html>
 <html lang="fr">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assistant d'ajout d'article — Marbrerie FRIESS (maquette)</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-body{margin:0;font-family:Geist,system-ui,sans-serif;color:#09090b}
-a{color:#09090b}a:hover{color:#3f3f46}
-.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
-.btn-p,a.btn-p:hover{background:#18181b;color:#fafafa}.btn-o,a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}.btn-g{background:transparent;color:#09090b}
-.in{height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
-.in.err{border-color:#dc2626}
-.lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
-.card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
-.opt{display:flex;align-items:center;gap:10px;border:1px solid #e4e4e7;border-radius:8px;padding:12px;font-size:14px;background:#fff}
-.muted{color:#71717a}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant d'ajout d'article — Marbrerie FRIESS (maquette)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Geist, system-ui, sans-serif;
+      color: #09090b
+    }
+
+    a {
+      color: #09090b
+    }
+
+    a:hover {
+      color: #3f3f46
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font: 500 14px Geist, system-ui, sans-serif;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      box-sizing: border-box
+    }
+
+    .btn-p,
+    a.btn-p:hover {
+      background: #18181b;
+      color: #fafafa
+    }
+
+    .btn-o,
+    a.btn-o:hover {
+      background: #fff;
+      color: #09090b;
+      border-color: #e4e4e7
+    }
+
+    .btn-g {
+      background: transparent;
+      color: #09090b
+    }
+
+    .in {
+      height: 36px;
+      box-sizing: border-box;
+      border: 1px solid #e4e4e7;
+      border-radius: 8px;
+      padding: 0 12px;
+      font: 14px Geist, system-ui, sans-serif;
+      color: #09090b;
+      background: #fff;
+      width: 100%
+    }
+
+    .in.err {
+      border-color: #dc2626
+    }
+
+    .lbl {
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e4e4e7;
+      border-radius: 12px;
+      padding: 20px;
+      box-sizing: border-box
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #e4e4e7;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 14px;
+      background: #fff
+    }
+
+    .muted {
+      color: #71717a
+    }
+  </style>
 </head>
+
 <body>
-<div style="min-height:100vh;background:#fafafa">
-<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
-<strong style="font-size:16px">Marbrerie FRIESS</strong>
-<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="Main.html" style="font-weight:500;text-decoration:none">Devis</a><a href="Utilisateurs.html" style="color:#71717a;text-decoration:none">Administration</a></nav>
-<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
-</header>
-<main style="max-width:880px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
-<section class="card" style="display:flex;flex-direction:column;gap:20px;padding:28px">
-<div style="display:flex;align-items:center;gap:12px">
-<h1 style="margin:0;font-size:20px;font-weight:600;flex:1">Ajouter un article</h1>
-<a href="Editeur.html" aria-label="Fermer et revenir au devis" class="btn btn-g" style="padding:0 10px">✕</a>
-</div>
-<nav id="steps" aria-label="Étapes" style="display:flex;gap:8px;flex-wrap:wrap">
+  <div style="min-height:100vh;background:#fafafa">
+    <header
+      style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+      <strong style="font-size:16px">Marbrerie FRIESS</strong>
+      <nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="Main.html"
+          style="font-weight:500;text-decoration:none">Devis</a><a href="Utilisateurs.html"
+          style="color:#71717a;text-decoration:none">Administration</a></nav>
+      <span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+    </header>
+    <main
+      style="max-width:880px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+      <section class="card" style="display:flex;flex-direction:column;gap:20px;padding:28px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <h1 style="margin:0;font-size:20px;font-weight:600;flex:1">Ajouter un article</h1>
+          <a href="Editeur.html" aria-label="Fermer et revenir au devis" class="btn btn-g" style="padding:0 10px">✕</a>
+        </div>
+        <nav id="steps" aria-label="Étapes" style="display:flex;gap:8px;flex-wrap:wrap">
 
-</nav>
-<div style="background:#f4f4f5;border-radius:8px;padding:12px;font-size:14px;font-weight:500">Plan de travail · Granit · Noir Zimbabwe · Brossé · épaisseur 2 cm</div>
+        </nav>
+        <div style="background:#f4f4f5;border-radius:8px;padding:12px;font-size:14px;font-weight:500">Plan de travail ·
+          Granit · Noir Zimbabwe · Brossé · épaisseur 2 cm</div>
 
-<div data-step="1">
-<div style="display:flex;flex-direction:column;gap:10px">
-<h2 style="margin:0;font-size:16px;font-weight:600">Type de produit</h2>
-<label class="opt"><input type="radio" name="type" checked> Plan de travail</label>
-</div>
-</div>
+        <div data-step="1">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <h2 style="margin:0;font-size:16px;font-weight:600">Type de produit</h2>
+            <label class="opt"><input type="radio" name="type" checked> Plan de travail</label>
+          </div>
+        </div>
 
-<div data-step="2">
-<div style="display:flex;flex-direction:column;gap:10px">
-<h2 style="margin:0;font-size:16px;font-weight:600">Fournisseur</h2>
-<label class="opt"><input type="radio" name="fourn" checked> [Fournisseur A]</label>
-<label class="opt"><input type="radio" name="fourn"> [Fournisseur B]</label>
-</div>
-</div>
+        <div data-step="2">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <h2 style="margin:0;font-size:16px;font-weight:600">Fournisseur</h2>
+            <label class="opt"><input type="radio" name="fourn" checked> [Fournisseur A]</label>
+            <label class="opt"><input type="radio" name="fourn"> [Fournisseur B]</label>
+          </div>
+        </div>
 
-<div data-step="3">
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
-<label class="lbl">Matériau<select class="in"><option>Granit</option><option>Grès</option><option>Céramique</option></select></label>
-<label class="lbl">Couleur<select class="in"><option>Noir Zimbabwe</option></select></label>
-<label class="lbl">Finition<select class="in"><option>Brossé</option><option>Poli</option><option>Adouci</option><option>Cuir</option><option>Flammé</option></select></label>
-</div>
-</div>
+        <div data-step="3">
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+            <label class="lbl">Matériau<select class="in">
+                <option>Granit</option>
+                <option>Grès</option>
+                <option>Céramique</option>
+              </select></label>
+            <label class="lbl">Couleur<select class="in">
+                <option>Noir Zimbabwe</option>
+              </select></label>
+            <label class="lbl">Finition<select class="in">
+                <option>Brossé</option>
+                <option>Poli</option>
+                <option>Adouci</option>
+                <option>Cuir</option>
+                <option>Flammé</option>
+              </select></label>
+          </div>
+        </div>
 
-<div data-step="4">
-<div style="display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Pièces</h2><span class="muted" style="font-size:14px">Cotes en cm</span></div>
-<div style="display:grid;grid-template-columns:170px 1fr 16px 1fr 110px 84px 96px;gap:8px;align-items:center;font-size:14px">
-<span class="muted">Groupe</span><span class="muted">Longueur</span><span></span><span class="muted">Largeur</span><span class="muted">Épaisseur</span><span class="muted">Surface</span><span></span>
-<select class="in" aria-label="Groupe"><option>Plan de travail</option><option>Îlot central</option><option>Crédence</option></select><input class="in" aria-label="Longueur" value="260,5"><span class="muted">×</span><input class="in" aria-label="Largeur" value="63,5"><select class="in" aria-label="Épaisseur"><option>2 cm</option><option>3 cm</option></select><span>1,654 m²</span><button class="btn btn-g">Supprimer</button>
-<select class="in" aria-label="Groupe"><option>Plan de travail</option><option>Îlot central</option><option>Crédence</option></select><input class="in" aria-label="Longueur" value="188,5"><span class="muted">×</span><input class="in" aria-label="Largeur" value="63,5"><select class="in" aria-label="Épaisseur"><option>2 cm</option><option>3 cm</option></select><span>1,197 m²</span><button class="btn btn-g">Supprimer</button>
-<select class="in" aria-label="Groupe"><option>Crédence</option><option>Plan de travail</option><option>Îlot central</option></select><input class="in err" aria-label="Longueur" aria-invalid="true" value="320"><span class="muted">×</span><input class="in" aria-label="Largeur" value="30"><select class="in" aria-label="Épaisseur"><option>2 cm</option></select><span class="muted">—</span><button class="btn btn-g">Supprimer</button>
-</div>
-<p style="margin:0;font-size:14px;color:#b91c1c">Longueur hors bornes pour cette pierre (max. [À DÉFINIR] cm). La pièce est exclue du prix.</p>
-<div><button class="btn btn-o">+ Ajouter une pièce</button></div>
-<div style="display:flex;gap:16px;flex-wrap:wrap">
-<label class="lbl" style="width:220px">Chants (mètres linéaires)<input class="in" value="5"></label>
-<label class="lbl" style="width:220px">Finition des chants<select class="in"><option>Adouci</option><option>Poli</option></select></label>
-</div>
-</div>
-</div>
+        <div data-step="4">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:baseline">
+              <h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Pièces</h2><span class="muted"
+                style="font-size:14px">Cotes en cm</span>
+            </div>
+            <div
+              style="display:grid;grid-template-columns:170px 1fr 16px 1fr 110px 84px 96px;gap:8px;align-items:center;font-size:14px">
+              <span class="muted">Groupe</span><span class="muted">Longueur</span><span></span><span
+                class="muted">Largeur</span><span class="muted">Épaisseur</span><span
+                class="muted">Surface</span><span></span>
+              <select class="in" aria-label="Groupe">
+                <option>Plan de travail</option>
+                <option>Îlot central</option>
+                <option>Crédence</option>
+              </select><input class="in" aria-label="Longueur" value="260,5"><span class="muted">×</span><input
+                class="in" aria-label="Largeur" value="63,5"><select class="in" aria-label="Épaisseur">
+                <option>2 cm</option>
+                <option>3 cm</option>
+              </select><span>1,654 m²</span><button class="btn btn-g">Supprimer</button>
+              <select class="in" aria-label="Groupe">
+                <option>Plan de travail</option>
+                <option>Îlot central</option>
+                <option>Crédence</option>
+              </select><input class="in" aria-label="Longueur" value="188,5"><span class="muted">×</span><input
+                class="in" aria-label="Largeur" value="63,5"><select class="in" aria-label="Épaisseur">
+                <option>2 cm</option>
+                <option>3 cm</option>
+              </select><span>1,197 m²</span><button class="btn btn-g">Supprimer</button>
+              <select class="in" aria-label="Groupe">
+                <option>Crédence</option>
+                <option>Plan de travail</option>
+                <option>Îlot central</option>
+              </select><input class="in err" aria-label="Longueur" aria-invalid="true" value="320"><span
+                class="muted">×</span><input class="in" aria-label="Largeur" value="30"><select class="in"
+                aria-label="Épaisseur">
+                <option>2 cm</option>
+              </select><span class="muted">—</span><button class="btn btn-g">Supprimer</button>
+            </div>
+            <p style="margin:0;font-size:14px;color:#b91c1c">Longueur hors bornes pour cette pierre (max. [À DÉFINIR]
+              cm). La pièce est exclue du prix.</p>
+            <div><button class="btn btn-o">+ Ajouter une pièce</button></div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap">
+              <label class="lbl" style="width:220px">Chants (mètres linéaires)<input class="in" value="5"></label>
+              <label class="lbl" style="width:220px">Finition des chants<select class="in">
+                  <option>Adouci</option>
+                  <option>Poli</option>
+                </select></label>
+            </div>
+          </div>
+        </div>
 
-<div data-step="5">
-<div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
-<h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Options</h2>
-<div id="opts" style="display:flex;flex-direction:column;gap:8px"></div>
-</div>
-</div>
+        <div data-step="5">
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+            <h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Options</h2>
+            <div id="opts" style="display:flex;flex-direction:column;gap:8px"></div>
+          </div>
+        </div>
 
-<div data-step="6">
-<div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
-<h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Vérification</h2>
-<span>2 pièces valides · 2,851 m² · 5 ml de chants adoucis</span>
-<span>Options : cuve par-dessous, plaque de cuisson, perçage mitigeur Ø 35</span>
-<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn btn-p" href="Editeur.html">Ajouter au devis</a><button class="btn btn-o" id="restart">Ajouter et en saisir un autre</button></div>
-</div>
-</div>
+        <div data-step="6">
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+            <h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Vérification</h2>
+            <span>2 pièces valides · 2,851 m² · 5 ml de chants adoucis</span>
+            <span>Options : cuve par-dessous, plaque de cuisson, perçage mitigeur Ø 35</span>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn btn-p"
+                href="Editeur.html">Ajouter au devis</a><button class="btn btn-o" id="restart">Ajouter et en saisir un
+                autre</button></div>
+          </div>
+        </div>
 
-<div style="height:1px;background:#e4e4e7"></div>
-<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-<div style="flex:1;min-width:240px"><div style="font-size:16px;font-weight:600">Prix estimé : <span id="estimate"></span></div><div class="muted" style="font-size:14px"><span id="estimateNote"></span></div></div>
-<button class="btn btn-o" id="prev">Précédent</button>
-<button class="btn btn-p" id="next"><span id="nextLabel"></span></button>
-</div>
-</section>
-</main>
-</div>
+        <div style="height:1px;background:#e4e4e7"></div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px">
+            <div style="font-size:16px;font-weight:600">Prix estimé : <span id="estimate"></span></div>
+            <div class="muted" style="font-size:14px"><span id="estimateNote"></span></div>
+          </div>
+          <button class="btn btn-o" id="prev">Précédent</button>
+          <button class="btn btn-p" id="next"><span id="nextLabel"></span></button>
+        </div>
+      </section>
+    </main>
+  </div>
 
-<script>
-(function () {
-  var names = ['Type', 'Fournisseur', 'Pierre et finition', 'Pièces', 'Options', 'Vérification'];
-  var opts = [
-    ['Découpe pour cuve par-dessous', 24000, 1], ['Découpe pour cuve par-dessus', 16000, 0],
-    ['Découpe plaque de cuisson', 16000, 1], ['Découpe plaque de cuisson à fleur', 32000, 0],
-    ['Perçage robinet / mitigeur Ø 35', 2400, 1],
-    ['Perçage distributeur de savon Ø 25', 2400, 0], ['Perçage prise / interrupteur Ø 68', 2400, 0],
-    ["Rainure d'égouttoir (granit)", 2400, 0], ['Découpe à 45° (ml)', 0, 0]
-  ];
-  var step = 4;
-  var base = 'height:28px;padding:0 10px;border-radius:999px;font-size:12px;';
-  function fmt(c) { return (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
-  function render() {
-    var nav = document.getElementById('steps');
-    nav.innerHTML = '';
-    names.forEach(function (n, i) {
-      var k = i + 1, b = document.createElement('button');
-      b.className = 'btn';
-      b.textContent = k + ' ' + n + (k < step ? ' ✓' : '');
-      b.setAttribute('style', base + (k === step ? 'background:#18181b;color:#fafafa' : k < step ? 'background:#f4f4f5;color:#09090b' : 'background:#fff;color:#09090b;border-color:#e4e4e7'));
-      if (k === step) b.setAttribute('aria-current', 'step');
-      b.onclick = function () { step = k; render(); };
-      nav.appendChild(b);
-    });
-    document.querySelectorAll('[data-step]').forEach(function (el) {
-      el.style.display = Number(el.getAttribute('data-step')) === step ? '' : 'none';
-    });
-    var list = document.getElementById('opts');
-    list.innerHTML = '';
-    var total = 0;
-    opts.forEach(function (o, i) {
-      total += o[1] * o[2];
-      var row = document.createElement('div');
-      row.className = 'opt';
-      row.innerHTML = '<span style="flex:1"></span><span class="muted" style="width:90px;text-align:right"></span>' +
-        '<div role="group" aria-label="Quantité" style="display:flex;align-items:center;border:1px solid #e4e4e7;border-radius:8px;overflow:hidden">' +
-        '<button class="btn btn-g" style="height:34px;width:34px;padding:0;justify-content:center;border-radius:0" aria-label="Diminuer">−</button>' +
-        '<span style="min-width:32px;text-align:center;font-weight:500"></span>' +
-        '<button class="btn btn-g" style="height:34px;width:34px;padding:0;justify-content:center;border-radius:0" aria-label="Augmenter">+</button></div>';
-      var spans = row.querySelectorAll('span');
-      spans[0].textContent = o[0];
-      spans[1].textContent = o[1] ? fmt(o[1]) + ' €' : 'prix à définir';
-      spans[2].textContent = o[2];
-      var btns = row.querySelectorAll('button');
-      btns[0].onclick = function () { o[2] = Math.max(0, o[2] - 1); render(); };
-      btns[1].onclick = function () { o[2] += 1; render(); };
-      list.appendChild(row);
-    });
-    var withOptions = step >= 5;
-    document.getElementById('estimate').textContent = withOptions ? fmt(100535 + total) + ' € HT' : '1 005,35 € HT';
-    document.getElementById('estimateNote').textContent = withOptions ? 'Pièces, chants et options. Pose ajoutée au niveau du devis.' : "Pièces valides et chants. Options à l'étape suivante.";
-    document.getElementById('nextLabel').textContent = step >= 6 ? 'Terminer' : 'Suivant : ' + names[step];
-  }
-  document.getElementById('prev').onclick = function () { step = Math.max(1, step - 1); render(); };
-  document.getElementById('next').onclick = function () { step = Math.min(6, step + 1); render(); };
-  document.getElementById('restart').onclick = function () { step = 1; render(); };
-  render();
-})();
-</script>
+  <script>
+    (function () {
+      var names = ['Type', 'Fournisseur', 'Pierre et finition', 'Pièces', 'Options', 'Vérification'];
+      var opts = [
+        ['Découpe pour cuve par-dessous', 24000, 1], ['Découpe pour cuve par-dessus', 16000, 0],
+        ['Découpe plaque de cuisson', 16000, 1], ['Découpe plaque de cuisson à fleur', 32000, 0],
+        ['Perçage robinet / mitigeur Ø 35', 2400, 1],
+        ['Perçage distributeur de savon Ø 25', 2400, 0], ['Perçage prise / interrupteur Ø 68', 2400, 0],
+        ["Rainure d'égouttoir (granit)", 2400, 0], ['Découpe à 45° (ml)', 0, 0]
+      ];
+      var step = 4;
+      var base = 'height:28px;padding:0 10px;border-radius:999px;font-size:12px;';
+      function fmt(c) { return (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function render() {
+        var nav = document.getElementById('steps');
+        nav.innerHTML = '';
+        names.forEach(function (n, i) {
+          var k = i + 1, b = document.createElement('button');
+          b.className = 'btn';
+          b.textContent = k + ' ' + n + (k < step ? ' ✓' : '');
+          b.setAttribute('style', base + (k === step ? 'background:#18181b;color:#fafafa' : k < step ? 'background:#f4f4f5;color:#09090b' : 'background:#fff;color:#09090b;border-color:#e4e4e7'));
+          if (k === step) b.setAttribute('aria-current', 'step');
+          b.onclick = function () { step = k; render(); };
+          nav.appendChild(b);
+        });
+        document.querySelectorAll('[data-step]').forEach(function (el) {
+          el.style.display = Number(el.getAttribute('data-step')) === step ? '' : 'none';
+        });
+        var list = document.getElementById('opts');
+        list.innerHTML = '';
+        var total = 0;
+        opts.forEach(function (o, i) {
+          total += o[1] * o[2];
+          var row = document.createElement('div');
+          row.className = 'opt';
+          row.innerHTML = '<span style="flex:1"></span><span class="muted" style="width:90px;text-align:right"></span>' +
+            '<div role="group" aria-label="Quantité" style="display:flex;align-items:center;border:1px solid #e4e4e7;border-radius:8px;overflow:hidden">' +
+            '<button class="btn btn-g" style="height:34px;width:34px;padding:0;justify-content:center;border-radius:0" aria-label="Diminuer">−</button>' +
+            '<span style="min-width:32px;text-align:center;font-weight:500"></span>' +
+            '<button class="btn btn-g" style="height:34px;width:34px;padding:0;justify-content:center;border-radius:0" aria-label="Augmenter">+</button></div>';
+          var spans = row.querySelectorAll('span');
+          spans[0].textContent = o[0];
+          spans[1].textContent = o[1] ? fmt(o[1]) + ' €' : 'prix à définir';
+          spans[2].textContent = o[2];
+          var btns = row.querySelectorAll('button');
+          btns[0].onclick = function () { o[2] = Math.max(0, o[2] - 1); render(); };
+          btns[1].onclick = function () { o[2] += 1; render(); };
+          list.appendChild(row);
+        });
+        var withOptions = step >= 5;
+        document.getElementById('estimate').textContent = withOptions ? fmt(100535 + total) + ' € HT' : '1 005,35 € HT';
+        document.getElementById('estimateNote').textContent = withOptions ? 'Pièces, chants et options. Pose ajoutée au niveau du devis.' : "Pièces valides et chants. Options à l'étape suivante.";
+        document.getElementById('nextLabel').textContent = step >= 6 ? 'Terminer' : 'Suivant : ' + names[step];
+      }
+      document.getElementById('prev').onclick = function () { step = Math.max(1, step - 1); render(); };
+      document.getElementById('next').onclick = function () { step = Math.min(6, step + 1); render(); };
+      document.getElementById('restart').onclick = function () { step = 1; render(); };
+      render();
+    })();
+  </script>
+  <script src="https://retours.looney.boo/widget.js" data-project="pk_pYIvzj6xY8S_28fQIyKU1FWa" async></script>
 </body>
+
 </html>

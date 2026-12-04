@@ -1,80 +1,203 @@
 <!doctype html>
 <html lang="fr">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administration — Paramètres — Marbrerie FRIESS (maquette)</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-body{margin:0;font-family:Geist,system-ui,sans-serif;color:#09090b}
-a{color:#09090b}a:hover{color:#3f3f46}
-.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
-.btn-p,a.btn-p:hover{background:#18181b;color:#fafafa}.btn-o,a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
-.in{min-height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:8px 12px;font:14px/1.5 Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
-.lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
-.card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
-.side a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#3f3f46}.side a.on{background:#f4f4f5;color:#09090b;font-weight:500}
-.chk{display:flex;align-items:center;gap:8px;font-size:14px}
-.muted{color:#71717a}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administration — Paramètres — Marbrerie FRIESS (maquette)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: Geist, system-ui, sans-serif;
+            color: #09090b
+        }
+
+        a {
+            color: #09090b
+        }
+
+        a:hover {
+            color: #3f3f46
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 8px;
+            font: 500 14px Geist, system-ui, sans-serif;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            box-sizing: border-box
+        }
+
+        .btn-p,
+        a.btn-p:hover {
+            background: #18181b;
+            color: #fafafa
+        }
+
+        .btn-o,
+        a.btn-o:hover {
+            background: #fff;
+            color: #09090b;
+            border-color: #e4e4e7
+        }
+
+        .in {
+            min-height: 36px;
+            box-sizing: border-box;
+            border: 1px solid #e4e4e7;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font: 14px/1.5 Geist, system-ui, sans-serif;
+            color: #09090b;
+            background: #fff;
+            width: 100%
+        }
+
+        .lbl {
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
+            padding: 20px;
+            box-sizing: border-box
+        }
+
+        .side a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-decoration: none;
+            color: #3f3f46
+        }
+
+        .side a.on {
+            background: #f4f4f5;
+            color: #09090b;
+            font-weight: 500
+        }
+
+        .chk {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px
+        }
+
+        .muted {
+            color: #71717a
+        }
+    </style>
 </head>
+
 <body>
-<div style="min-height:100vh;background:#fafafa">
-<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
-<strong style="font-size:16px">Marbrerie FRIESS</strong>
-<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="Main.html" style="color:#71717a;text-decoration:none">Devis</a><a href="Utilisateurs.html" style="font-weight:500;text-decoration:none">Administration</a></nav>
-<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
-</header>
-<div style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
-<nav class="side" aria-label="Administration" style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
-<a href="Utilisateurs.html">Utilisateurs</a><a href="Catalogue.html">Catalogue</a><a href="Tarifs.html">Tarifs</a><a href="Secteurs.html">Secteurs de pose</a><a href="Parametres.html" class="on">Paramètres</a><a href="Transferts.html">Transferts Sage</a><a href="Journal.html">Journal</a>
-</nav>
-<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-<h1 style="margin:0;font-size:24px;font-weight:600;flex:1">Paramètres</h1>
-<button class="btn btn-o">Aperçu du PDF</button><button class="btn btn-p">Enregistrer</button>
-</div>
-<section class="card" style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-size:16px;font-weight:600">Société</h2>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
-<label class="lbl">Raison sociale<input class="in" value="Marbrerie FRIESS"></label>
-<label class="lbl">SIRET<input class="in" value="301 483 020 00014"></label>
-</div>
-<label class="lbl">Adresses (en-tête et pied de page)<textarea class="in" rows="2">Bureaux / Expo : 65-69 rue Lefèbvre - 68100 MULHOUSE
+    <div style="min-height:100vh;background:#fafafa">
+        <header
+            style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+            <strong style="font-size:16px">Marbrerie FRIESS</strong>
+            <nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="Main.html"
+                    style="color:#71717a;text-decoration:none">Devis</a><a href="Utilisateurs.html"
+                    style="font-weight:500;text-decoration:none">Administration</a></nav>
+            <span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+        </header>
+        <div
+            style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+            <nav class="side" aria-label="Administration"
+                style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
+                <a href="Utilisateurs.html">Utilisateurs</a><a href="Catalogue.html">Catalogue</a><a
+                    href="Tarifs.html">Tarifs</a><a href="Secteurs.html">Secteurs de pose</a><a href="Parametres.html"
+                    class="on">Paramètres</a><a href="Transferts.html">Transferts Sage</a><a
+                    href="Journal.html">Journal</a>
+            </nav>
+            <main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                    <h1 style="margin:0;font-size:24px;font-weight:600;flex:1">Paramètres</h1>
+                    <button class="btn btn-o">Aperçu du PDF</button><button class="btn btn-p">Enregistrer</button>
+                </div>
+                <section class="card" style="display:flex;flex-direction:column;gap:16px">
+                    <h2 style="margin:0;font-size:16px;font-weight:600">Société</h2>
+                    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+                        <label class="lbl">Raison sociale<input class="in" value="Marbrerie FRIESS"></label>
+                        <label class="lbl">SIRET<input class="in" value="301 483 020 00014"></label>
+                    </div>
+                    <label class="lbl">Adresses (en-tête et pied de page)<textarea class="in"
+                            rows="2">Bureaux / Expo : 65-69 rue Lefèbvre - 68100 MULHOUSE
 Bureaux / Expo : 123A rue du Dr Albert Schweitzer - 68270 WITTENHEIM - Atelier : 267 rue des Romains - 68200 MULHOUSE</textarea></label>
-<label class="lbl">Mentions légales et coordonnées bancaires<textarea class="in" rows="3">Tél. 03 89 45 35 91 - granit@friess.fr - www.marbrerie-friess.fr
+                    <label class="lbl">Mentions légales et coordonnées bancaires<textarea class="in" rows="3">Tél. 03 89 45 35 91 - granit@friess.fr - www.marbrerie-friess.fr
 SARL au capital de 46 000 € - Code APE 2370 Z - R.C. 74 B 228 - N° TVA intracommunautaire FR 23 301 483 020
 [Coordonnées bancaires]</textarea></label>
-<div style="display:flex;align-items:center;gap:12px;font-size:14px"><div style="width:96px;height:48px;border:1px dashed #d4d4d8;border-radius:8px;display:flex;align-items:center;justify-content:center" class="muted">Logo</div><button class="btn btn-o">Changer le logo</button></div>
-</section>
-<section class="card" style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-size:16px;font-weight:600">Document de devis</h2>
-<label class="lbl">Validité<input class="in" value="Devis valable 1 mois à partir de la date de réception du devis."></label>
-<label class="lbl">Conditions de paiement<textarea class="in" rows="5">Nous vous remercions vivement de nous avoir consulté et nous restons à votre entière disposition pour répondre à toute question concernant ce devis. Si vous désirez nous confirmer votre accord, nous vous remercions de bien vouloir nous faire parvenir un acompte de 50 %, la copie du devis signée « Bon pour commande ».
+                    <div style="display:flex;align-items:center;gap:12px;font-size:14px">
+                        <div style="width:96px;height:48px;border:1px dashed #d4d4d8;border-radius:8px;display:flex;align-items:center;justify-content:center"
+                            class="muted">Logo</div><button class="btn btn-o">Changer le logo</button>
+                    </div>
+                </section>
+                <section class="card" style="display:flex;flex-direction:column;gap:16px">
+                    <h2 style="margin:0;font-size:16px;font-weight:600">Document de devis</h2>
+                    <label class="lbl">Validité<input class="in"
+                            value="Devis valable 1 mois à partir de la date de réception du devis."></label>
+                    <label class="lbl">Conditions de paiement<textarea class="in"
+                            rows="5">Nous vous remercions vivement de nous avoir consulté et nous restons à votre entière disposition pour répondre à toute question concernant ce devis. Si vous désirez nous confirmer votre accord, nous vous remercions de bien vouloir nous faire parvenir un acompte de 50 %, la copie du devis signée « Bon pour commande ».
 Un complément d'acompte de 30 % sera à verser au moment de la livraison de la commande et le solde à la fin des travaux.</textarea></label>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
-<div style="display:flex;flex-direction:column;gap:6px"><label class="lbl">Nom du fichier PDF<input class="in" value="Devis_{CLIENT}_{REF}_{AAAAMMJJ}.pdf" aria-describedby="vars-fichier"></label><div id="vars-fichier" class="muted" style="font-size:12px;line-height:1.6">Variables disponibles :<br><code>{CLIENT}</code> nom du client<br><code>{REF}</code> référence Sage (vide avant le transfert)<br><code>{AAAAMMJJ}</code> date du devis, ex. 20261203</div></div>
-<label class="lbl">Texte de fin de désignation<input class="in" value="Prise de mesure incluse."></label>
-</div>
-</section>
-<section class="card" style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-size:16px;font-weight:600">Saisie et TVA</h2>
-<fieldset style="border:0;padding:0;margin:0;display:flex;gap:20px;align-items:center;font-size:14px"><legend style="font-weight:500;padding:0;margin-bottom:8px">Unité des cotes</legend><label class="chk"><input type="radio" name="u" checked> Centimètres</label><label class="chk"><input type="radio" name="u"> Mètres</label></fieldset>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
-<label class="lbl">Taux de TVA proposés<input class="in" value="10 %, 20 %"></label>
-<label class="lbl">Taux par défaut<select class="in"><option>10 %</option><option>20 %</option></select></label>
-</div>
-<label class="chk"><input type="checkbox" checked> Autoriser un taux personnalisé</label>
-</section>
-<section class="card" style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-size:16px;font-weight:600">Sage 100</h2>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
-<label class="lbl">Code de l'article générique<input class="in" placeholder="Code article Sage"></label>
-<label class="lbl">Lignes envoyées à Sage<select class="in"><option>Une ligne par produit complet</option><option>Une ligne par poste</option></select></label>
-</div>
-</section>
-</main>
-</div>
-</div>
+                    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+                        <div style="display:flex;flex-direction:column;gap:6px"><label class="lbl">Nom du fichier
+                                PDF<input class="in" value="Devis_{CLIENT}_{REF}_{AAAAMMJJ}.pdf"
+                                    aria-describedby="vars-fichier"></label>
+                            <div id="vars-fichier" class="muted" style="font-size:12px;line-height:1.6">Variables
+                                disponibles :<br><code>{CLIENT}</code> nom du client<br><code>{REF}</code> référence
+                                Sage (vide avant le transfert)<br><code>{AAAAMMJJ}</code> date du devis, ex. 20261203
+                            </div>
+                        </div>
+                        <label class="lbl">Texte de fin de désignation<input class="in"
+                                value="Prise de mesure incluse."></label>
+                    </div>
+                </section>
+                <section class="card" style="display:flex;flex-direction:column;gap:16px">
+                    <h2 style="margin:0;font-size:16px;font-weight:600">Saisie et TVA</h2>
+                    <fieldset
+                        style="border:0;padding:0;margin:0;display:flex;gap:20px;align-items:center;font-size:14px">
+                        <legend style="font-weight:500;padding:0;margin-bottom:8px">Unité des cotes</legend><label
+                            class="chk"><input type="radio" name="u" checked> Centimètres</label><label
+                            class="chk"><input type="radio" name="u"> Mètres</label>
+                    </fieldset>
+                    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+                        <label class="lbl">Taux de TVA proposés<input class="in" value="10 %, 20 %"></label>
+                        <label class="lbl">Taux par défaut<select class="in">
+                                <option>10 %</option>
+                                <option>20 %</option>
+                            </select></label>
+                    </div>
+                    <label class="chk"><input type="checkbox" checked> Autoriser un taux personnalisé</label>
+                </section>
+                <section class="card" style="display:flex;flex-direction:column;gap:16px">
+                    <h2 style="margin:0;font-size:16px;font-weight:600">Sage 100</h2>
+                    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+                        <label class="lbl">Code de l'article générique<input class="in"
+                                placeholder="Code article Sage"></label>
+                        <label class="lbl">Lignes envoyées à Sage<select class="in">
+                                <option>Une ligne par produit complet</option>
+                                <option>Une ligne par poste</option>
+                            </select></label>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="https://retours.looney.boo/widget.js" data-project="pk_pYIvzj6xY8S_28fQIyKU1FWa" async></script>
 </body>
+
 </html>

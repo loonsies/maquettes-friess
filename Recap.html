@@ -1,84 +1,209 @@
 <!doctype html>
 <html lang="fr">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Récapitulatif avant PDF — Marbrerie FRIESS (maquette)</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-body{margin:0;font-family:Geist,system-ui,sans-serif;color:#09090b}
-a{color:#09090b}a:hover{color:#3f3f46}
-.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
-.btn-p,a.btn-p:hover{background:#18181b;color:#fafafa}.btn-o,a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}.btn-s{background:#f4f4f5;color:#09090b}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
-.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}.tbl td{padding:10px 12px;vertical-align:top}
-.muted{color:#71717a}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Récapitulatif avant PDF — Marbrerie FRIESS (maquette)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: Geist, system-ui, sans-serif;
+            color: #09090b
+        }
+
+        a {
+            color: #09090b
+        }
+
+        a:hover {
+            color: #3f3f46
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 8px;
+            font: 500 14px Geist, system-ui, sans-serif;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            box-sizing: border-box
+        }
+
+        .btn-p,
+        a.btn-p:hover {
+            background: #18181b;
+            color: #fafafa
+        }
+
+        .btn-o,
+        a.btn-o:hover {
+            background: #fff;
+            color: #09090b;
+            border-color: #e4e4e7
+        }
+
+        .btn-s {
+            background: #f4f4f5;
+            color: #09090b
+        }
+
+        .btn[disabled] {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
+            padding: 20px;
+            box-sizing: border-box
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            height: 22px;
+            padding: 0 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap
+        }
+
+        .tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px
+        }
+
+        .tbl th {
+            text-align: left;
+            font-weight: 500;
+            color: #71717a;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e4e4e7;
+            white-space: nowrap
+        }
+
+        .tbl td {
+            padding: 10px 12px;
+            vertical-align: top
+        }
+
+        .muted {
+            color: #71717a
+        }
+    </style>
 </head>
+
 <body>
-<div style="min-height:100vh;background:#fafafa">
-<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
-<strong style="font-size:16px">Marbrerie FRIESS</strong>
-<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="Main.html" style="font-weight:500;text-decoration:none">Devis</a><a href="Utilisateurs.html" style="color:#71717a;text-decoration:none">Administration</a></nav>
-<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
-</header>
-<main style="max-width:1216px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
-<a href="Editeur.html" class="muted" style="font-size:14px;text-decoration:none">← Retour au devis</a>
-<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-<h1 style="margin:0;font-size:24px;font-weight:600">Récapitulatif — M. NOM Prénom</h1>
-<span class="badge" style="background:#f4f4f5">Brouillon</span>
-</div>
-<section class="card" style="display:flex;flex-direction:column;gap:10px;font-size:14px">
-<h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Contrôles avant émission</h2>
-<span><span style="color:#166534">✓</span> Client renseigné</span>
-<span><span style="color:#166534">✓</span> 1 article complet</span>
-<span style="color:#b91c1c;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span>✗ Article 2 incomplet : aucune pièce saisie</span><a href="Assistant.html" style="font-weight:500;color:#09090b">Corriger →</a></span>
-</section>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
-<section class="card" style="display:flex;flex-direction:column;gap:4px;font-size:14px"><h2 style="margin:0 0 6px;font-size:16px;font-weight:600">Client</h2><span>M. NOM Prénom</span><span class="muted">23 rue des Poiriers</span><span class="muted">68740 Fessenheim</span></section>
-<section class="card" style="display:flex;flex-direction:column;gap:4px;font-size:14px"><h2 style="margin:0 0 6px;font-size:16px;font-weight:600">Pose</h2><span>Mulhouse et alentours</span><span class="muted">Reçu par : Cyrille &amp; Léa</span></section>
-<section class="card" style="display:flex;flex-direction:column;gap:4px;font-size:14px"><h2 style="margin:0 0 6px;font-size:16px;font-weight:600">TVA et acompte</h2><span>TVA 10 %</span><span class="muted">Acompte : 0,00 €</span></section>
-</div>
-<section class="card" style="display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font-size:16px;font-weight:600">Lignes telles qu'elles figureront sur le PDF</h2>
-<div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
-<table class="tbl">
-<thead><tr><th style="width:100%">Désignation</th><th style="text-align:right">Quantité</th><th style="text-align:right">PU HT</th><th style="text-align:right">Montant HT</th><th style="text-align:right">TVA</th></tr></thead>
-<tbody><tr>
-<td><strong style="font-weight:600">PLAN DE TRAVAIL CUISINE</strong>
-<div style="white-space:pre-line;margin-top:6px;line-height:1.5">Fourniture et pose d'un plan de travail en Granit Noir Zimbabwe, aspect brossé.
-Épaisseur : 2 cm
-Comprenant :
-1x 260,5 × 63,5 cm
-1x 188,5 × 63,5 cm
-5 ml de chants adoucis.
-1 découpe pour plaque de cuisson
-1 découpe par-dessous pour cuve
-1 perçage mitigeur Ø 35
-Prise de mesure incluse.</div></td>
-<td style="text-align:right">1,00</td><td style="text-align:right;white-space:nowrap">1 979,35</td><td style="text-align:right;white-space:nowrap">1 979,35</td><td style="text-align:right">10</td>
-</tr></tbody>
-</table>
-</div>
-</section>
-<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
-<div style="flex:999 1 420px"></div>
-<section class="card" style="flex:1 1 340px;display:flex;flex-direction:column;gap:10px;font-size:14px">
-<div style="display:flex"><span class="muted" style="flex:1">Total HT</span><span>1 979,35 €</span></div>
-<div style="display:flex"><span class="muted" style="flex:1">TVA 10 %</span><span>197,93 €</span></div>
-<div style="display:flex"><span class="muted" style="flex:1">Total TTC</span><span>2 177,28 €</span></div>
-<div style="display:flex"><span class="muted" style="flex:1">Acompte</span><span>0,00 €</span></div>
-<div style="display:flex;font-size:16px;font-weight:600;padding-top:8px;border-top:1px solid #e4e4e7"><span style="flex:1">Net à payer</span><span>2 177,28 €</span></div>
-</section>
-</div>
-<div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap">
-<a class="btn btn-o" href="Editeur.html">Modifier</a>
-<button class="btn btn-s">Aperçu PDF</button>
-<button class="btn btn-p" disabled>Émettre et transférer vers Sage</button>
-</div>
-</main>
-</div>
+    <div style="min-height:100vh;background:#fafafa">
+        <header
+            style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+            <strong style="font-size:16px">Marbrerie FRIESS</strong>
+            <nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="Main.html"
+                    style="font-weight:500;text-decoration:none">Devis</a><a href="Utilisateurs.html"
+                    style="color:#71717a;text-decoration:none">Administration</a></nav>
+            <span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+        </header>
+        <main
+            style="max-width:1216px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+            <a href="Editeur.html" class="muted" style="font-size:14px;text-decoration:none">← Retour au devis</a>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <h1 style="margin:0;font-size:24px;font-weight:600">Récapitulatif — M. NOM Prénom</h1>
+                <span class="badge" style="background:#f4f4f5">Brouillon</span>
+            </div>
+            <section class="card" style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+                <h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Contrôles avant émission</h2>
+                <span><span style="color:#166534">✓</span> Client renseigné</span>
+                <span><span style="color:#166534">✓</span> 1 article complet</span>
+                <span style="color:#b91c1c;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span>✗ Article 2
+                        incomplet : aucune pièce saisie</span><a href="Assistant.html"
+                        style="font-weight:500;color:#09090b">Corriger →</a></span>
+            </section>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+                <section class="card" style="display:flex;flex-direction:column;gap:4px;font-size:14px">
+                    <h2 style="margin:0 0 6px;font-size:16px;font-weight:600">Client</h2><span>M. NOM Prénom</span><span
+                        class="muted">23 rue des Poiriers</span><span class="muted">68740 Fessenheim</span>
+                </section>
+                <section class="card" style="display:flex;flex-direction:column;gap:4px;font-size:14px">
+                    <h2 style="margin:0 0 6px;font-size:16px;font-weight:600">Pose</h2><span>Mulhouse et
+                        alentours</span><span class="muted">Reçu par : Cyrille &amp; Léa</span>
+                </section>
+                <section class="card" style="display:flex;flex-direction:column;gap:4px;font-size:14px">
+                    <h2 style="margin:0 0 6px;font-size:16px;font-weight:600">TVA et acompte</h2><span>TVA 10
+                        %</span><span class="muted">Acompte : 0,00 €</span>
+                </section>
+            </div>
+            <section class="card" style="display:flex;flex-direction:column;gap:12px">
+                <h2 style="margin:0;font-size:16px;font-weight:600">Lignes telles qu'elles figureront sur le PDF</h2>
+                <div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
+                    <table class="tbl">
+                        <thead>
+                            <tr>
+                                <th style="width:100%">Désignation</th>
+                                <th style="text-align:right">Quantité</th>
+                                <th style="text-align:right">PU HT</th>
+                                <th style="text-align:right">Montant HT</th>
+                                <th style="text-align:right">TVA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong style="font-weight:600">PLAN DE TRAVAIL CUISINE</strong>
+                                    <div style="white-space:pre-line;margin-top:6px;line-height:1.5">Fourniture et pose
+                                        d'un plan de travail en Granit Noir Zimbabwe, aspect brossé.
+                                        Épaisseur : 2 cm
+                                        Comprenant :
+                                        1x 260,5 × 63,5 cm
+                                        1x 188,5 × 63,5 cm
+                                        5 ml de chants adoucis.
+                                        1 découpe pour plaque de cuisson
+                                        1 découpe par-dessous pour cuve
+                                        1 perçage mitigeur Ø 35
+                                        Prise de mesure incluse.</div>
+                                </td>
+                                <td style="text-align:right">1,00</td>
+                                <td style="text-align:right;white-space:nowrap">1 979,35</td>
+                                <td style="text-align:right;white-space:nowrap">1 979,35</td>
+                                <td style="text-align:right">10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+                <div style="flex:999 1 420px"></div>
+                <section class="card" style="flex:1 1 340px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+                    <div style="display:flex"><span class="muted" style="flex:1">Total HT</span><span>1 979,35 €</span>
+                    </div>
+                    <div style="display:flex"><span class="muted" style="flex:1">TVA 10 %</span><span>197,93 €</span>
+                    </div>
+                    <div style="display:flex"><span class="muted" style="flex:1">Total TTC</span><span>2 177,28 €</span>
+                    </div>
+                    <div style="display:flex"><span class="muted" style="flex:1">Acompte</span><span>0,00 €</span></div>
+                    <div
+                        style="display:flex;font-size:16px;font-weight:600;padding-top:8px;border-top:1px solid #e4e4e7">
+                        <span style="flex:1">Net à payer</span><span>2 177,28 €</span>
+                    </div>
+                </section>
+            </div>
+            <div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap">
+                <a class="btn btn-o" href="Editeur.html">Modifier</a>
+                <button class="btn btn-s">Aperçu PDF</button>
+                <button class="btn btn-p" disabled>Émettre et transférer vers Sage</button>
+            </div>
+        </main>
+    </div>
+    <script src="https://retours.looney.boo/widget.js" data-project="pk_pYIvzj6xY8S_28fQIyKU1FWa" async></script>
 </body>
+
 </html>

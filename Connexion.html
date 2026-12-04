@@ -1,44 +1,126 @@
 <!doctype html>
 <html lang="fr">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connexion et inscription — Marbrerie FRIESS (maquette)</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-body{margin:0;font-family:Geist,system-ui,sans-serif;color:#09090b}
-a{color:#09090b}a:hover{color:#3f3f46}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
-.btn-p,a.btn-p:hover{background:#18181b;color:#fafafa}.btn-o,a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
-.in{height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
-.lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
-.card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:28px;box-sizing:border-box}
-.muted{color:#71717a}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion et inscription — Marbrerie FRIESS (maquette)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: Geist, system-ui, sans-serif;
+            color: #09090b
+        }
+
+        a {
+            color: #09090b
+        }
+
+        a:hover {
+            color: #3f3f46
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 8px;
+            font: 500 14px Geist, system-ui, sans-serif;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            box-sizing: border-box
+        }
+
+        .btn-p,
+        a.btn-p:hover {
+            background: #18181b;
+            color: #fafafa
+        }
+
+        .btn-o,
+        a.btn-o:hover {
+            background: #fff;
+            color: #09090b;
+            border-color: #e4e4e7
+        }
+
+        .in {
+            height: 36px;
+            box-sizing: border-box;
+            border: 1px solid #e4e4e7;
+            border-radius: 8px;
+            padding: 0 12px;
+            font: 14px Geist, system-ui, sans-serif;
+            color: #09090b;
+            background: #fff;
+            width: 100%
+        }
+
+        .lbl {
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
+            padding: 28px;
+            box-sizing: border-box
+        }
+
+        .muted {
+            color: #71717a
+        }
+    </style>
 </head>
+
 <body>
-<div style="min-height:100vh;background:#fafafa;display:flex;flex-direction:column;align-items:center;padding:56px 24px;box-sizing:border-box;gap:32px">
-<strong style="font-size:20px">Marbrerie FRIESS</strong>
-<div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;width:100%;max-width:880px">
-<section class="card" style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
-<div><h1 style="margin:0;font-size:20px;font-weight:600">Connexion</h1><p class="muted" style="margin:4px 0 0;font-size:14px">Accédez à vos devis.</p></div>
-<label class="lbl">E-mail<input class="in" type="email" placeholder="nom@exemple.fr"></label>
-<label class="lbl">Mot de passe<input class="in" type="password" value="motdepasse"></label>
-<a class="btn btn-p" href="Main.html" style="width:100%">Se connecter</a>
-<a href="#oubli" style="font-size:14px;align-self:center">Mot de passe oublié ?</a>
-</section>
-<section class="card" style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
-<div><h2 style="margin:0;font-size:20px;font-weight:600">Créer un compte partenaire</h2><p class="muted" style="margin:4px 0 0;font-size:14px">Votre compte sera actif après validation par FRIESS.</p></div>
-<label class="lbl">Nom affiché sur les devis (« Reçu par ») *<input class="in" placeholder="Prénom Nom"></label>
-<label class="lbl">Société<input class="in"></label>
-<label class="lbl">E-mail *<input class="in" type="email"></label>
-<label class="lbl">Mot de passe *<input class="in" type="password"></label>
-<button class="btn btn-o" style="width:100%">Demander un accès</button>
-</section>
-</div>
-<div class="card" style="width:100%;max-width:880px;padding:16px 20px;display:flex;gap:12px;align-items:center;font-size:14px;background:#f0fdf4;border-color:#bbf7d0" role="status">
-<span style="color:#166534;font-weight:500">Demande envoyée.</span><span style="color:#166534">Vous recevrez un e-mail dès que votre compte sera validé.</span>
-</div>
-</div>
+    <div
+        style="min-height:100vh;background:#fafafa;display:flex;flex-direction:column;align-items:center;padding:56px 24px;box-sizing:border-box;gap:32px">
+        <strong style="font-size:20px">Marbrerie FRIESS</strong>
+        <div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;width:100%;max-width:880px">
+            <section class="card" style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
+                <div>
+                    <h1 style="margin:0;font-size:20px;font-weight:600">Connexion</h1>
+                    <p class="muted" style="margin:4px 0 0;font-size:14px">Accédez à vos devis.</p>
+                </div>
+                <label class="lbl">E-mail<input class="in" type="email" placeholder="nom@exemple.fr"></label>
+                <label class="lbl">Mot de passe<input class="in" type="password" value="motdepasse"></label>
+                <a class="btn btn-p" href="Main.html" style="width:100%">Se connecter</a>
+                <a href="#oubli" style="font-size:14px;align-self:center">Mot de passe oublié ?</a>
+            </section>
+            <section class="card" style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
+                <div>
+                    <h2 style="margin:0;font-size:20px;font-weight:600">Créer un compte partenaire</h2>
+                    <p class="muted" style="margin:4px 0 0;font-size:14px">Votre compte sera actif après validation par
+                        FRIESS.</p>
+                </div>
+                <label class="lbl">Nom affiché sur les devis (« Reçu par ») *<input class="in"
+                        placeholder="Prénom Nom"></label>
+                <label class="lbl">Société<input class="in"></label>
+                <label class="lbl">E-mail *<input class="in" type="email"></label>
+                <label class="lbl">Mot de passe *<input class="in" type="password"></label>
+                <button class="btn btn-o" style="width:100%">Demander un accès</button>
+            </section>
+        </div>
+        <div class="card"
+            style="width:100%;max-width:880px;padding:16px 20px;display:flex;gap:12px;align-items:center;font-size:14px;background:#f0fdf4;border-color:#bbf7d0"
+            role="status">
+            <span style="color:#166534;font-weight:500">Demande envoyée.</span><span style="color:#166534">Vous recevrez
+                un e-mail dès que votre compte sera validé.</span>
+        </div>
+    </div>
+    <script src="https://retours.looney.boo/widget.js" data-project="pk_pYIvzj6xY8S_28fQIyKU1FWa" async></script>
 </body>
+
 </html>
