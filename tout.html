@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marbrerie FRIESS — Toutes les maquettes</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Geist,system-ui,sans-serif;color:#09090b;background:#e4e4e7}
+.sommaire{max-width:1280px;margin:0 auto;padding:40px 32px 8px;box-sizing:border-box}
+.sommaire h1{font-size:24px;font-weight:600;margin:0 0 6px}
+.sommaire p{margin:0 0 16px;font-size:14px;color:#52525b}
+.sommaire ol{margin:0;padding-left:20px;columns:2;font-size:14px;line-height:1.9}
+.sommaire a{color:#09090b}
+.ecran{max-width:1280px;margin:48px auto;padding:0 32px;box-sizing:border-box;scroll-margin-top:16px}
+.ecran-titre{font-size:16px;font-weight:600;margin:0 0 12px;color:#3f3f46}
+.ecran-cadre{border:1px solid #d4d4d8;border-radius:12px;overflow:hidden;background:#fafafa;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+#ecran-Connexion{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Connexion a{color:#09090b}
+#ecran-Connexion a:hover{color:#3f3f46}
+#ecran-Connexion .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Connexion .btn-p, #ecran-Connexion a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Connexion .btn-o, #ecran-Connexion a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Connexion .in{height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+#ecran-Connexion .lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
+#ecran-Connexion .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:28px;box-sizing:border-box}
+#ecran-Connexion .muted{color:#71717a}
+#ecran-Main{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Main a{color:#09090b}
+#ecran-Main a:hover{color:#3f3f46}
+#ecran-Main .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Main .btn-p, #ecran-Main a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Main .btn-o, #ecran-Main a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Main .btn-g{background:transparent;color:#09090b}
+#ecran-Main .btn[disabled]{opacity:.5;cursor:not-allowed}
+#ecran-Main .in{height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+#ecran-Main .in.err{border-color:#dc2626}
+#ecran-Main .lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
+#ecran-Main .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Main .badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+#ecran-Main .tbl{width:100%;border-collapse:collapse;font-size:14px}
+#ecran-Main .tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+#ecran-Main .tbl td{padding:10px 12px;border-bottom:1px solid #f4f4f5;white-space:nowrap}
+#ecran-Main .muted{color:#71717a}
+#ecran-Editeur{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Editeur a{color:#09090b}
+#ecran-Editeur a:hover{color:#3f3f46}
+#ecran-Editeur .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Editeur .btn-p, #ecran-Editeur a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Editeur .btn-o, #ecran-Editeur a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Editeur .btn-g{background:transparent;color:#09090b}
+#ecran-Editeur .btn[disabled]{opacity:.5;cursor:not-allowed}
+#ecran-Editeur .in{height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+#ecran-Editeur .in.err{border-color:#dc2626}
+#ecran-Editeur .lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
+#ecran-Editeur .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Editeur .badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+#ecran-Editeur .tbl{width:100%;border-collapse:collapse;font-size:14px}
+#ecran-Editeur .tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+#ecran-Editeur .tbl td{padding:10px 12px;border-bottom:1px solid #f4f4f5;vertical-align:top}
+#ecran-Editeur .muted{color:#71717a}
+#ecran-Assistant{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Assistant a{color:#09090b}
+#ecran-Assistant a:hover{color:#3f3f46}
+#ecran-Assistant .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Assistant .btn-p, #ecran-Assistant a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Assistant .btn-o, #ecran-Assistant a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Assistant .btn-g{background:transparent;color:#09090b}
+#ecran-Assistant .in{height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+#ecran-Assistant .in.err{border-color:#dc2626}
+#ecran-Assistant .lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
+#ecran-Assistant .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Assistant .opt{display:flex;align-items:center;gap:10px;border:1px solid #e4e4e7;border-radius:8px;padding:12px;font-size:14px;background:#fff}
+#ecran-Assistant .muted{color:#71717a}
+#ecran-Recap{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Recap a{color:#09090b}
+#ecran-Recap a:hover{color:#3f3f46}
+#ecran-Recap .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Recap .btn-p, #ecran-Recap a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Recap .btn-o, #ecran-Recap a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Recap .btn-s{background:#f4f4f5;color:#09090b}
+#ecran-Recap .btn[disabled]{opacity:.5;cursor:not-allowed}
+#ecran-Recap .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Recap .badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+#ecran-Recap .tbl{width:100%;border-collapse:collapse;font-size:14px}
+#ecran-Recap .tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+#ecran-Recap .tbl td{padding:10px 12px;vertical-align:top}
+#ecran-Recap .muted{color:#71717a}
+#ecran-Utilisateurs{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Utilisateurs a{color:#09090b}
+#ecran-Utilisateurs a:hover{color:#3f3f46}
+#ecran-Utilisateurs .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Utilisateurs .btn-p, #ecran-Utilisateurs a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Utilisateurs .btn-o, #ecran-Utilisateurs a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Utilisateurs .btn-g{background:transparent;color:#09090b}
+#ecran-Utilisateurs .in{height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+#ecran-Utilisateurs .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Utilisateurs .badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+#ecran-Utilisateurs .tbl{width:100%;border-collapse:collapse;font-size:14px}
+#ecran-Utilisateurs .tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+#ecran-Utilisateurs .tbl td{padding:10px 12px;border-bottom:1px solid #f4f4f5;white-space:nowrap}
+#ecran-Utilisateurs .side a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#3f3f46}
+#ecran-Utilisateurs .side a.on{background:#f4f4f5;color:#09090b;font-weight:500}
+#ecran-Utilisateurs .muted{color:#71717a}
+#ecran-Catalogue{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Catalogue a{color:#09090b}
+#ecran-Catalogue a:hover{color:#3f3f46}
+#ecran-Catalogue .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Catalogue .btn-p, #ecran-Catalogue a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Catalogue .btn-o, #ecran-Catalogue a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Catalogue .btn-g{background:transparent;color:#09090b}
+#ecran-Catalogue .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Catalogue .badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+#ecran-Catalogue .chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid #e4e4e7;border-radius:8px;font-size:14px;background:#fff}
+#ecran-Catalogue .tbl{width:100%;border-collapse:collapse;font-size:14px}
+#ecran-Catalogue .tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+#ecran-Catalogue .tbl td{padding:10px 12px;border-bottom:1px solid #f4f4f5}
+#ecran-Catalogue .side a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#3f3f46}
+#ecran-Catalogue .side a.on{background:#f4f4f5;color:#09090b;font-weight:500}
+#ecran-Catalogue .tree a{display:block;padding:6px 10px;border-radius:6px;font-size:14px;text-decoration:none}
+#ecran-Catalogue .tree a.on{background:#f4f4f5;font-weight:500}
+#ecran-Catalogue .muted{color:#71717a}
+#ecran-Tarifs{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Tarifs a{color:#09090b}
+#ecran-Tarifs a:hover{color:#3f3f46}
+#ecran-Tarifs .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Tarifs .btn-p, #ecran-Tarifs a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Tarifs .btn-o, #ecran-Tarifs a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Tarifs .btn-g{background:transparent;color:#09090b}
+#ecran-Tarifs .in{height:34px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 10px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+#ecran-Tarifs .tbl td .in{min-width:160px;text-align:right}
+#ecran-Tarifs .in.chg{border-color:#f59e0b;background:#fffbeb}
+#ecran-Tarifs .lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
+#ecran-Tarifs .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Tarifs .badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+#ecran-Tarifs .tbl{width:100%;border-collapse:collapse;font-size:14px}
+#ecran-Tarifs .tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+#ecran-Tarifs .tbl td{padding:8px 12px;border-bottom:1px solid #f4f4f5}
+#ecran-Tarifs .side a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#3f3f46}
+#ecran-Tarifs .side a.on{background:#f4f4f5;color:#09090b;font-weight:500}
+#ecran-Tarifs .muted{color:#71717a}
+#ecran-Secteurs{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Secteurs a{color:#09090b}
+#ecran-Secteurs a:hover{color:#3f3f46}
+#ecran-Secteurs .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Secteurs .btn-p, #ecran-Secteurs a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Secteurs .btn-o, #ecran-Secteurs a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Secteurs .btn-g{background:transparent;color:#09090b}
+#ecran-Secteurs .in{height:34px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 10px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+#ecran-Secteurs .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Secteurs .badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+#ecran-Secteurs .tbl{width:100%;border-collapse:collapse;font-size:14px}
+#ecran-Secteurs .tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+#ecran-Secteurs .tbl td{padding:8px 12px;border-bottom:1px solid #f4f4f5}
+#ecran-Secteurs .side a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#3f3f46}
+#ecran-Secteurs .side a.on{background:#f4f4f5;color:#09090b;font-weight:500}
+#ecran-Secteurs .muted{color:#71717a}
+#ecran-Transferts{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Transferts a{color:#09090b}
+#ecran-Transferts a:hover{color:#3f3f46}
+#ecran-Transferts .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Transferts .btn-p, #ecran-Transferts a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Transferts .btn-o, #ecran-Transferts a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Transferts .btn-g{background:transparent;color:#09090b}
+#ecran-Transferts .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Transferts .badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+#ecran-Transferts .tab{height:32px;padding:0 12px;border-radius:6px;border:0;font:500 14px Geist,system-ui,sans-serif;background:transparent;color:#71717a;cursor:pointer}
+#ecran-Transferts .tab.on{background:#fff;color:#09090b;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#ecran-Transferts .tbl{width:100%;border-collapse:collapse;font-size:14px}
+#ecran-Transferts .tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+#ecran-Transferts .tbl td{padding:10px 12px;border-bottom:1px solid #f4f4f5;vertical-align:middle}
+#ecran-Transferts .side a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#3f3f46}
+#ecran-Transferts .side a.on{background:#f4f4f5;color:#09090b;font-weight:500}
+#ecran-Transferts .muted{color:#71717a}
+#ecran-Journal{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Journal a{color:#09090b}
+#ecran-Journal a:hover{color:#3f3f46}
+#ecran-Journal .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Journal .btn-o, #ecran-Journal a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Journal .in{height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+#ecran-Journal .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Journal .badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:#f4f4f5}
+#ecran-Journal .tbl{width:100%;border-collapse:collapse;font-size:14px}
+#ecran-Journal .tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+#ecran-Journal .tbl td{padding:10px 12px;border-bottom:1px solid #f4f4f5;vertical-align:top}
+#ecran-Journal .side a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#3f3f46}
+#ecran-Journal .side a.on{background:#f4f4f5;color:#09090b;font-weight:500}
+#ecran-Journal .muted{color:#71717a}
+#ecran-Parametres{font-family:Geist,system-ui,sans-serif;color:#09090b}
+#ecran-Parametres a{color:#09090b}
+#ecran-Parametres a:hover{color:#3f3f46}
+#ecran-Parametres .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+#ecran-Parametres .btn-p, #ecran-Parametres a.btn-p:hover{background:#18181b;color:#fafafa}
+#ecran-Parametres .btn-o, #ecran-Parametres a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}
+#ecran-Parametres .in{min-height:36px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:8px 12px;font:14px/1.5 Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+#ecran-Parametres .lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
+#ecran-Parametres .card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+#ecran-Parametres .side a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#3f3f46}
+#ecran-Parametres .side a.on{background:#f4f4f5;color:#09090b;font-weight:500}
+#ecran-Parametres .chk{display:flex;align-items:center;gap:8px;font-size:14px}
+#ecran-Parametres .muted{color:#71717a}
+</style>
+</head>
+<body>
+<header class="sommaire">
+<h1>Application de devis — toutes les maquettes</h1>
+<p>Les 12 écrans sur une seule page. Les données affichées sont des exemples.</p>
+<ol>
+<li><a href="#ecran-Connexion">E1 — Connexion et inscription</a></li>
+<li><a href="#ecran-Main">E2 — Liste des devis</a></li>
+<li><a href="#ecran-Editeur">E3 — Éditeur de devis</a></li>
+<li><a href="#ecran-Assistant">E4 — Assistant d'ajout d'article</a></li>
+<li><a href="#ecran-Recap">E5 — Récapitulatif avant PDF</a></li>
+<li><a href="#ecran-Utilisateurs">E6 — Utilisateurs</a></li>
+<li><a href="#ecran-Catalogue">E7 — Catalogue</a></li>
+<li><a href="#ecran-Tarifs">E8 — Tarifs</a></li>
+<li><a href="#ecran-Secteurs">E9 — Secteurs de pose</a></li>
+<li><a href="#ecran-Transferts">E10 — Transferts Sage</a></li>
+<li><a href="#ecran-Journal">E11 — Journal</a></li>
+<li><a href="#ecran-Parametres">E12 — Paramètres</a></li>
+</ol>
+</header>
+<section class="ecran" id="ecran-Connexion" aria-label="E1 — Connexion et inscription">
+<h2 class="ecran-titre">E1 — Connexion et inscription</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa;display:flex;flex-direction:column;align-items:center;padding:56px 24px;box-sizing:border-box;gap:32px">
+<strong style="font-size:20px">Marbrerie FRIESS</strong>
+<div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;width:100%;max-width:880px">
+<section class="card" style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
+<div><h1 style="margin:0;font-size:20px;font-weight:600">Connexion</h1><p class="muted" style="margin:4px 0 0;font-size:14px">Accédez à vos devis.</p></div>
+<label class="lbl">E-mail<input class="in" type="email" placeholder="nom@exemple.fr"></label>
+<label class="lbl">Mot de passe<input class="in" type="password" value="motdepasse"></label>
+<a class="btn btn-p" href="#ecran-Main" style="width:100%">Se connecter</a>
+<a href="#oubli" style="font-size:14px;align-self:center">Mot de passe oublié ?</a>
+</section>
+<section class="card" style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
+<div><h2 style="margin:0;font-size:20px;font-weight:600">Créer un compte partenaire</h2><p class="muted" style="margin:4px 0 0;font-size:14px">Votre compte sera actif après validation par FRIESS.</p></div>
+<label class="lbl">Nom affiché sur les devis (« Reçu par ») *<input class="in" placeholder="Prénom Nom"></label>
+<label class="lbl">Société<input class="in"></label>
+<label class="lbl">E-mail *<input class="in" type="email"></label>
+<label class="lbl">Mot de passe *<input class="in" type="password"></label>
+<button class="btn btn-o" style="width:100%">Demander un accès</button>
+</section>
+</div>
+<div class="card" style="width:100%;max-width:880px;padding:16px 20px;display:flex;gap:12px;align-items:center;font-size:14px;background:#f0fdf4;border-color:#bbf7d0" role="status">
+<span style="color:#166534;font-weight:500">Demande envoyée.</span><span style="color:#166534">Vous recevrez un e-mail dès que votre compte sera validé.</span>
+</div>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Main" aria-label="E2 — Liste des devis">
+<h2 class="ecran-titre">E2 — Liste des devis</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="font-weight:500;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="color:#71717a;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<main style="max-width:1216px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<div style="flex:1;min-width:280px">
+<h1 style="margin:0;font-size:24px;font-weight:600">Mes devis</h1>
+</div>
+<a class="btn btn-p" href="#ecran-Editeur">+ Nouveau devis</a>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<label style="flex:1;min-width:240px;max-width:380px"><span style="position:absolute;left:-9999px">Rechercher</span><input class="in" placeholder="Rechercher un client ou une référence…"></label>
+<label><span style="position:absolute;left:-9999px">Statut</span><select class="in" style="width:200px"><option>Tous les statuts</option><option>Brouillon</option><option>Émis</option></select></label>
+<label><span style="position:absolute;left:-9999px">Transfert Sage</span><select class="in" style="width:220px"><option>Tous les transferts Sage</option><option>En attente</option><option>En erreur</option><option>Synchronisé</option></select></label>
+</div>
+<div class="card" style="padding:0;overflow-x:auto">
+<table class="tbl">
+<thead><tr><th>Réf. Sage</th><th style="width:100%">Client</th><th>Objet</th><th>Date</th><th style="text-align:right">Total TTC</th><th>Statut</th><th>Transfert Sage</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td class="muted">—</td><td>M. NOM Prénom</td><td>Plan de travail</td><td>03/12/2026</td><td style="text-align:right">2 177,28 €</td><td><span class="badge" style="background:#f4f4f5">Brouillon</span></td><td class="muted">—</td><td><a href="#ecran-Editeur" style="font-weight:500">Ouvrir</a> <button class="btn btn-g" aria-label="Plus d'actions : dupliquer, supprimer" style="height:28px;padding:0 8px">···</button></td></tr>
+<tr><td class="muted">—</td><td>Mme NOM Prénom</td><td>Plan de travail</td><td>02/12/2026</td><td style="text-align:right">4 428,00 €</td><td><span class="badge" style="background:#f4f4f5">Brouillon</span></td><td><span class="badge" style="background:#fff7ed;color:#9a3412">En attente</span></td><td><a href="#ecran-Editeur" style="font-weight:500">Ouvrir</a> <button class="btn btn-g" aria-label="Plus d'actions : dupliquer, supprimer" style="height:28px;padding:0 8px">···</button></td></tr>
+<tr><td class="muted">—</td><td>M. NOM Prénom</td><td>Plan de travail</td><td>28/11/2026</td><td style="text-align:right">2 206,60 €</td><td><span class="badge" style="background:#f4f4f5">Brouillon</span></td><td><span class="badge" style="background:#fef2f2;color:#b91c1c">Erreur · Relancer</span></td><td><a href="#ecran-Editeur" style="font-weight:500">Ouvrir</a> <button class="btn btn-g" aria-label="Plus d'actions : dupliquer, supprimer" style="height:28px;padding:0 8px">···</button></td></tr>
+<tr><td>DE2601068</td><td>SCI NOM</td><td>Plan de travail</td><td>26/11/2026</td><td style="text-align:right">2 431,88 €</td><td><span class="badge" style="background:#18181b;color:#fafafa">Émis</span></td><td><span class="badge" style="background:#f0fdf4;color:#166534">Synchronisé</span></td><td><a href="#ecran-Editeur" style="font-weight:500">Ouvrir</a> <button class="btn btn-g" aria-label="Plus d'actions : dupliquer, supprimer" style="height:28px;padding:0 8px">···</button></td></tr>
+<tr><td>DE2601026</td><td>NOM Prénom1 et Prénom2</td><td>Plan de travail</td><td>16/11/2026</td><td style="text-align:right">3 065,76 €</td><td><span class="badge" style="background:#18181b;color:#fafafa">Émis</span></td><td><span class="badge" style="background:#f0fdf4;color:#166534">Synchronisé</span></td><td><a href="#ecran-Editeur" style="font-weight:500">Ouvrir</a> <button class="btn btn-g" aria-label="Plus d'actions : dupliquer, supprimer" style="height:28px;padding:0 8px">···</button></td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted" style="margin:0;font-size:14px">5 devis</p>
+</main>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Editeur" aria-label="E3 — Éditeur de devis">
+<h2 class="ecran-titre">E3 — Éditeur de devis</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="font-weight:500;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="color:#71717a;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<main style="max-width:1216px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+<a href="#ecran-Main" class="muted" style="font-size:14px;text-decoration:none">← Mes devis</a>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600">Devis — M. NOM Prénom</h1>
+<span class="badge" style="background:#f4f4f5">Brouillon</span>
+<span class="badge" style="border:1px solid #e4e4e7;background:#fff">Référence Sage : vide avant transfert</span>
+<span style="flex:1"></span>
+<button class="btn btn-o">Dupliquer</button>
+<a class="btn btn-p" href="#ecran-Recap">Récapitulatif →</a>
+</div>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+<section class="card" style="flex:999 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Client</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label class="lbl">Nom *<input class="in" value="M. NOM Prénom"></label>
+<label class="lbl">Téléphone<input class="in" value="03 89 00 00 00"></label>
+</div>
+<label class="lbl">Adresse<input class="in" value="23 rue des Poiriers, 68740 Fessenheim"></label>
+<label class="lbl">Objet<input class="in" value="Plan de travail"></label>
+</section>
+<section class="card" style="flex:1 1 340px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Pose, TVA et acompte</h2>
+<label class="lbl">Secteur de pose *<select class="in"><option>Mulhouse et alentours</option><option>Colmar et alentours</option><option>Strasbourg et alentours</option></select></label>
+<label class="lbl">TVA<select class="in"><option>10 %</option><option>20 %</option><option>Taux personnalisé…</option></select></label>
+<div style="display:flex;gap:8px;align-items:flex-end">
+<label class="lbl" style="flex:1">Acompte<input class="in" value="0,00"></label>
+<label class="lbl" style="width:90px"><span style="position:absolute;left:-9999px">Unité de l'acompte</span><select class="in"><option>€</option><option>%</option></select></label>
+</div>
+</section>
+</div>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Articles</h2>
+<a class="btn btn-o" href="#ecran-Assistant">+ Ajouter un article</a>
+</div>
+<div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
+<table class="tbl">
+<thead><tr><th>#</th><th>Produit</th><th>Pièces</th><th>Options</th><th style="text-align:right">Montant HT</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong style="font-weight:500">Plan de travail</strong><br><span class="muted">Granit Noir Zimbabwe · Brossé · 2 cm</span></td><td>2 pièces<br><span class="muted">2,85 m²</span></td><td>5 ml de chants adoucis<br><span class="muted">Cuve par-dessous, plaque, perçage Ø 35</span></td><td style="text-align:right;white-space:nowrap">1 979,35 €</td><td style="white-space:nowrap"><a href="#ecran-Assistant" style="font-weight:500">Modifier</a> <button class="btn btn-g" aria-label="Plus d'actions : dupliquer, supprimer" style="height:28px;padding:0 8px">···</button></td></tr>
+<tr style="background:#fef2f2"><td>2</td><td><strong style="font-weight:500">Plan de travail</strong><br><span class="muted">Grès Taj Mahal · 2 cm</span></td><td style="color:#b91c1c">Incomplet<br><span>Aucune pièce saisie</span></td><td class="muted">—</td><td style="text-align:right" class="muted">—</td><td style="white-space:nowrap"><a href="#ecran-Assistant" style="font-weight:500">Compléter</a> <button class="btn btn-g" aria-label="Plus d'actions : dupliquer, supprimer" style="height:28px;padding:0 8px">···</button></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+<div style="flex:999 1 420px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+<span class="muted">Enregistré à 14:32 ✓</span>
+<span style="color:#b91c1c">1 article incomplet : exclu des totaux, totaux provisoires.</span>
+</div>
+<section class="card" style="flex:1 1 340px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="display:flex"><span class="muted" style="flex:1">Total HT</span><span>1 979,35 €</span></div>
+<div style="display:flex"><span class="muted" style="flex:1">TVA 10 %</span><span>197,93 €</span></div>
+<div style="display:flex"><span class="muted" style="flex:1">Total TTC</span><span>2 177,28 €</span></div>
+<div style="display:flex"><span class="muted" style="flex:1">Acompte</span><span>0,00 €</span></div>
+<div style="display:flex;font-size:16px;font-weight:600;padding-top:8px;border-top:1px solid #e4e4e7"><span style="flex:1">Net à payer (provisoire)</span><span>2 177,28 €</span></div>
+<details style="font-size:14px"><summary style="cursor:pointer;font-weight:500">Détail du calcul</summary>
+<div class="muted" style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+<span>Granit 2 cm : 2,851 m² × 300 € = 855,35 €</span>
+<span>Chants : 5 ml × 30 € = 150,00 €</span>
+<span>Découpes et perçage : 240 + 160 + 24 = 424,00 €</span>
+<span>Pose Mulhouse et alentours : 550,00 €</span>
+</div>
+</details>
+</section>
+</div>
+</main>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Assistant" aria-label="E4 — Assistant d'ajout d'article">
+<h2 class="ecran-titre">E4 — Assistant d'ajout d'article</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="font-weight:500;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="color:#71717a;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<main style="max-width:880px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+<section class="card" style="display:flex;flex-direction:column;gap:20px;padding:28px">
+<div style="display:flex;align-items:center;gap:12px">
+<h1 style="margin:0;font-size:20px;font-weight:600;flex:1">Ajouter un article</h1>
+<a href="#ecran-Editeur" aria-label="Fermer et revenir au devis" class="btn btn-g" style="padding:0 10px">✕</a>
+</div>
+<nav id="steps" aria-label="Étapes" style="display:flex;gap:8px;flex-wrap:wrap">
+
+</nav>
+<div style="background:#f4f4f5;border-radius:8px;padding:12px;font-size:14px;font-weight:500">Plan de travail · Granit · Noir Zimbabwe · Brossé · épaisseur 2 cm</div>
+
+<div data-step="1">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Type de produit</h2>
+<label class="opt"><input type="radio" name="type" checked> Plan de travail</label>
+</div>
+</div>
+
+<div data-step="2">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Fournisseur</h2>
+<label class="opt"><input type="radio" name="fourn" checked> [Fournisseur A]</label>
+<label class="opt"><input type="radio" name="fourn"> [Fournisseur B]</label>
+</div>
+</div>
+
+<div data-step="3">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<label class="lbl">Matériau<select class="in"><option>Granit</option><option>Grès</option><option>Céramique</option></select></label>
+<label class="lbl">Couleur<select class="in"><option>Noir Zimbabwe</option></select></label>
+<label class="lbl">Finition<select class="in"><option>Brossé</option><option>Poli</option><option>Adouci</option><option>Cuir</option><option>Flammé</option></select></label>
+</div>
+</div>
+
+<div data-step="4">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Pièces</h2><span class="muted" style="font-size:14px">Cotes en cm</span></div>
+<div style="display:grid;grid-template-columns:170px 1fr 16px 1fr 110px 84px 96px;gap:8px;align-items:center;font-size:14px">
+<span class="muted">Groupe</span><span class="muted">Longueur</span><span></span><span class="muted">Largeur</span><span class="muted">Épaisseur</span><span class="muted">Surface</span><span></span>
+<select class="in" aria-label="Groupe"><option>Plan de travail</option><option>Îlot central</option><option>Crédence</option></select><input class="in" aria-label="Longueur" value="260,5"><span class="muted">×</span><input class="in" aria-label="Largeur" value="63,5"><select class="in" aria-label="Épaisseur"><option>2 cm</option><option>3 cm</option></select><span>1,654 m²</span><button class="btn btn-g">Supprimer</button>
+<select class="in" aria-label="Groupe"><option>Plan de travail</option><option>Îlot central</option><option>Crédence</option></select><input class="in" aria-label="Longueur" value="188,5"><span class="muted">×</span><input class="in" aria-label="Largeur" value="63,5"><select class="in" aria-label="Épaisseur"><option>2 cm</option><option>3 cm</option></select><span>1,197 m²</span><button class="btn btn-g">Supprimer</button>
+<select class="in" aria-label="Groupe"><option>Crédence</option><option>Plan de travail</option><option>Îlot central</option></select><input class="in err" aria-label="Longueur" aria-invalid="true" value="320"><span class="muted">×</span><input class="in" aria-label="Largeur" value="30"><select class="in" aria-label="Épaisseur"><option>2 cm</option></select><span class="muted">—</span><button class="btn btn-g">Supprimer</button>
+</div>
+<p style="margin:0;font-size:14px;color:#b91c1c">Longueur hors bornes pour cette pierre (max. [À DÉFINIR] cm). La pièce est exclue du prix.</p>
+<div><button class="btn btn-o">+ Ajouter une pièce</button></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<label class="lbl" style="width:220px">Chants (mètres linéaires)<input class="in" value="5"></label>
+<label class="lbl" style="width:220px">Finition des chants<select class="in"><option>Adouci</option><option>Poli</option></select></label>
+</div>
+</div>
+</div>
+
+<div data-step="5">
+<div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+<h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Options</h2>
+<div id="opts" style="display:flex;flex-direction:column;gap:8px"></div>
+</div>
+</div>
+
+<div data-step="6">
+<div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+<h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Vérification</h2>
+<span>2 pièces valides · 2,851 m² · 5 ml de chants adoucis</span>
+<span>Options : cuve par-dessous, plaque de cuisson, perçage mitigeur Ø 35</span>
+<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn btn-p" href="#ecran-Editeur">Ajouter au devis</a><button class="btn btn-o" id="restart">Ajouter et en saisir un autre</button></div>
+</div>
+</div>
+
+<div style="height:1px;background:#e4e4e7"></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<div style="flex:1;min-width:240px"><div style="font-size:16px;font-weight:600">Prix estimé : <span id="estimate"></span></div><div class="muted" style="font-size:14px"><span id="estimateNote"></span></div></div>
+<button class="btn btn-o" id="prev">Précédent</button>
+<button class="btn btn-p" id="next"><span id="nextLabel"></span></button>
+</div>
+</section>
+</main>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Recap" aria-label="E5 — Récapitulatif avant PDF">
+<h2 class="ecran-titre">E5 — Récapitulatif avant PDF</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="font-weight:500;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="color:#71717a;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<main style="max-width:1216px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+<a href="#ecran-Editeur" class="muted" style="font-size:14px;text-decoration:none">← Retour au devis</a>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600">Récapitulatif — M. NOM Prénom</h1>
+<span class="badge" style="background:#f4f4f5">Brouillon</span>
+</div>
+<section class="card" style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+<h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Contrôles avant émission</h2>
+<span><span style="color:#166534">✓</span> Client renseigné</span>
+<span><span style="color:#166534">✓</span> 1 article complet</span>
+<span style="color:#b91c1c;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span>✗ Article 2 incomplet : aucune pièce saisie</span><a href="#ecran-Assistant" style="font-weight:500;color:#09090b">Corriger →</a></span>
+</section>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<section class="card" style="display:flex;flex-direction:column;gap:4px;font-size:14px"><h2 style="margin:0 0 6px;font-size:16px;font-weight:600">Client</h2><span>M. NOM Prénom</span><span class="muted">23 rue des Poiriers</span><span class="muted">68740 Fessenheim</span></section>
+<section class="card" style="display:flex;flex-direction:column;gap:4px;font-size:14px"><h2 style="margin:0 0 6px;font-size:16px;font-weight:600">Pose</h2><span>Mulhouse et alentours</span><span class="muted">Reçu par : Cyrille &amp; Léa</span></section>
+<section class="card" style="display:flex;flex-direction:column;gap:4px;font-size:14px"><h2 style="margin:0 0 6px;font-size:16px;font-weight:600">TVA et acompte</h2><span>TVA 10 %</span><span class="muted">Acompte : 0,00 €</span></section>
+</div>
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Lignes telles qu'elles figureront sur le PDF</h2>
+<div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
+<table class="tbl">
+<thead><tr><th style="width:100%">Désignation</th><th style="text-align:right">Quantité</th><th style="text-align:right">PU HT</th><th style="text-align:right">Montant HT</th><th style="text-align:right">TVA</th></tr></thead>
+<tbody><tr>
+<td><strong style="font-weight:600">PLAN DE TRAVAIL CUISINE</strong>
+<div style="white-space:pre-line;margin-top:6px;line-height:1.5">Fourniture et pose d'un plan de travail en Granit Noir Zimbabwe, aspect brossé.
+Épaisseur : 2 cm
+Comprenant :
+1x 260,5 × 63,5 cm
+1x 188,5 × 63,5 cm
+5 ml de chants adoucis.
+1 découpe pour plaque de cuisson
+1 découpe par-dessous pour cuve
+1 perçage mitigeur Ø 35
+Prise de mesure incluse.</div></td>
+<td style="text-align:right">1,00</td><td style="text-align:right;white-space:nowrap">1 979,35</td><td style="text-align:right;white-space:nowrap">1 979,35</td><td style="text-align:right">10</td>
+</tr></tbody>
+</table>
+</div>
+</section>
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+<div style="flex:999 1 420px"></div>
+<section class="card" style="flex:1 1 340px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="display:flex"><span class="muted" style="flex:1">Total HT</span><span>1 979,35 €</span></div>
+<div style="display:flex"><span class="muted" style="flex:1">TVA 10 %</span><span>197,93 €</span></div>
+<div style="display:flex"><span class="muted" style="flex:1">Total TTC</span><span>2 177,28 €</span></div>
+<div style="display:flex"><span class="muted" style="flex:1">Acompte</span><span>0,00 €</span></div>
+<div style="display:flex;font-size:16px;font-weight:600;padding-top:8px;border-top:1px solid #e4e4e7"><span style="flex:1">Net à payer</span><span>2 177,28 €</span></div>
+</section>
+</div>
+<div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap">
+<a class="btn btn-o" href="#ecran-Editeur">Modifier</a>
+<button class="btn btn-s">Aperçu PDF</button>
+<button class="btn btn-p" disabled>Émettre et transférer vers Sage</button>
+</div>
+</main>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Utilisateurs" aria-label="E6 — Utilisateurs">
+<h2 class="ecran-titre">E6 — Utilisateurs</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="color:#71717a;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="font-weight:500;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+<nav class="side" aria-label="Administration" style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
+<a href="#ecran-Utilisateurs" class="on">Utilisateurs</a><a href="#ecran-Catalogue">Catalogue</a><a href="#ecran-Tarifs">Tarifs</a><a href="#ecran-Secteurs">Secteurs de pose</a><a href="#ecran-Parametres">Paramètres</a><a href="#ecran-Transferts">Transferts Sage</a><a href="#ecran-Journal">Journal</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600;flex:1">Utilisateurs</h1>
+<button class="btn btn-p">+ Ajouter un utilisateur</button>
+</div>
+<section class="card" style="display:flex;flex-direction:column;gap:12px;border-color:#fed7aa;background:#fff7ed">
+<h2 style="margin:0;font-size:16px;font-weight:600">Demandes d'accès en attente (1)</h2>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:12px">
+<div style="flex:1;min-width:220px"><strong style="font-weight:500">[Nom du partenaire]</strong><div class="muted">[Société] · [e-mail] · demandé le 03/12/2026</div></div>
+<button class="btn btn-o">Refuser</button><button class="btn btn-p">Valider l'accès</button>
+</div>
+</section>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<label style="flex:1;min-width:220px;max-width:340px"><span style="position:absolute;left:-9999px">Rechercher</span><input class="in" placeholder="Rechercher un nom ou un e-mail…"></label>
+<label><span style="position:absolute;left:-9999px">Rôle</span><select class="in" style="width:180px"><option>Tous les rôles</option><option>Administrateur</option><option>Utilisateur</option></select></label>
+</div>
+<div class="card" style="padding:0;overflow-x:auto">
+<table class="tbl">
+<thead><tr><th style="width:100%">Nom (« Reçu par »)</th><th>E-mail</th><th>Rôle</th><th>Droits d'administration</th><th>Statut</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td>Cyrille &amp; Léa</td><td class="muted">[e-mail]</td><td><span class="badge" style="background:#18181b;color:#fafafa">Administrateur</span></td><td>Tous</td><td><span class="badge" style="background:#f0fdf4;color:#166534">Actif</span></td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+<tr><td>[Partenaire A]</td><td class="muted">[e-mail]</td><td><span class="badge" style="background:#f4f4f5">Utilisateur</span></td><td class="muted">—</td><td><span class="badge" style="background:#f0fdf4;color:#166534">Actif</span></td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+<tr><td>[Partenaire B]</td><td class="muted">[e-mail]</td><td><span class="badge" style="background:#f4f4f5">Utilisateur</span></td><td class="muted">—</td><td><span class="badge" style="background:#f4f4f5;color:#52525b">Désactivé</span></td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+<tr><td>[Collaborateur FRIESS]</td><td class="muted">[e-mail]</td><td><span class="badge" style="background:#18181b;color:#fafafa">Administrateur</span></td><td>Catalogue, tarifs</td><td><span class="badge" style="background:#f0fdf4;color:#166534">Actif</span></td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Catalogue" aria-label="E7 — Catalogue">
+<h2 class="ecran-titre">E7 — Catalogue</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="color:#71717a;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="font-weight:500;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+<nav class="side" aria-label="Administration" style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
+<a href="#ecran-Utilisateurs">Utilisateurs</a><a href="#ecran-Catalogue" class="on">Catalogue</a><a href="#ecran-Tarifs">Tarifs</a><a href="#ecran-Secteurs">Secteurs de pose</a><a href="#ecran-Parametres">Paramètres</a><a href="#ecran-Transferts">Transferts Sage</a><a href="#ecran-Journal">Journal</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600;flex:1">Catalogue</h1>
+<button class="btn btn-o">Importer</button><button class="btn btn-p">+ Ajouter un type de produit</button>
+</div>
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+<section class="card tree" style="flex:1 1 220px;max-width:260px;padding:12px;display:flex;flex-direction:column;gap:2px">
+<span class="muted" style="font-size:12px;padding:4px 10px">Types de produit</span>
+<a href="#pdt" style="font-weight:500">Plan de travail</a>
+<span class="muted" style="font-size:12px;padding:8px 10px 4px">Fournisseurs</span>
+<a href="#fa" style="padding-left:20px">[Fournisseur A]</a><a href="#fb" style="padding-left:20px">[Fournisseur B]</a>
+<span class="muted" style="font-size:12px;padding:8px 10px 4px">Matériaux</span>
+<a href="#granit" class="on" style="padding-left:20px">Granit</a><a href="#gres" style="padding-left:20px">Grès</a><a href="#ceramique" style="padding-left:20px">Céramique</a>
+</section>
+<div style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Granit · couleurs</h2><button class="btn btn-o">+ Ajouter une couleur</button></div>
+<div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
+<table class="tbl">
+<thead><tr><th style="width:100%">Couleur</th><th>Fournisseur</th><th>Épaisseurs</th><th>Statut</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td>Noir Zimbabwe</td><td>[Fournisseur A]</td><td>2 cm, 3 cm</td><td><span class="badge" style="background:#f0fdf4;color:#166534">Active</span></td><td style="white-space:nowrap"><a href="#modifier" style="font-weight:500">Modifier</a> · <a href="#archiver" class="muted">Archiver</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Granit · épaisseurs et finitions</h2>
+<span class="muted" style="font-size:14px">Épaisseurs</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">2 cm</span><span class="chip">3 cm</span><button class="btn btn-g" style="height:30px">+ Ajouter</button></div>
+<span class="muted" style="font-size:14px">Finitions</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">Poli</span><span class="chip">Adouci</span><span class="chip">Cuir</span><span class="chip">Flammé</span><span class="chip">Brossé</span><button class="btn btn-g" style="height:30px">+ Ajouter</button></div>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Options du plan de travail</h2><button class="btn btn-o">+ Ajouter une option</button></div>
+<div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
+<table class="tbl">
+<thead><tr><th style="width:100%">Option</th><th>Unité</th><th>Disponible pour</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td>Chants droits avec petits chanfreins</td><td>ml</td><td>Granit (poli, adouci), grès (adouci)</td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+<tr><td>Rainure d'égouttoir fraisée</td><td>rainure</td><td>Granit</td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+<tr><td>Découpe pour cuve par-dessous</td><td>pièce</td><td>Tous</td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+<tr><td>Découpe pour cuve par-dessus</td><td>pièce</td><td>Tous</td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+<tr><td>Découpe plaque de cuisson</td><td>pièce</td><td>Tous</td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+<tr><td>Découpe plaque de cuisson à fleur</td><td>pièce</td><td>Tous</td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+<tr><td>Découpe à 45°</td><td>ml</td><td>Tous</td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+<tr><td>Perçages (robinet Ø 35, savon Ø 25, vidage Ø 25, prise Ø 68)</td><td>pièce</td><td>Tous</td><td><a href="#modifier" style="font-weight:500">Modifier</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Tarifs" aria-label="E8 — Tarifs">
+<h2 class="ecran-titre">E8 — Tarifs</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="color:#71717a;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="font-weight:500;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+<nav class="side" aria-label="Administration" style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
+<a href="#ecran-Utilisateurs">Utilisateurs</a><a href="#ecran-Catalogue">Catalogue</a><a href="#ecran-Tarifs" class="on">Tarifs</a><a href="#ecran-Secteurs">Secteurs de pose</a><a href="#ecran-Parametres">Paramètres</a><a href="#ecran-Transferts">Transferts Sage</a><a href="#ecran-Journal">Journal</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600">Tarifs</h1>
+<span class="badge" style="background:#fffbeb;color:#92400e">Brouillon · 1 modification</span>
+<span style="flex:1"></span>
+<button class="btn btn-o">Abandonner le brouillon</button><button class="btn btn-p">Publier la version</button>
+</div>
+<section class="card" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
+<label class="lbl" style="flex:1;min-width:220px">Version affichée<select class="in"><option>Brouillon (non publié)</option><option>Version en vigueur</option><option>Versions précédentes…</option></select></label>
+<label class="lbl" style="width:200px">Date d'effet<input class="in" placeholder="JJ/MM/AAAA"></label>
+<p class="muted" style="margin:0;font-size:14px;flex-basis:100%">Les devis déjà enregistrés gardent leurs prix. Une nouvelle version ne s'applique qu'aux nouveaux devis et aux révisions.</p>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Plan de travail · prix au m²</h2><button class="btn btn-o">+ Ajouter une règle</button></div>
+<div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
+<table class="tbl">
+<thead><tr><th>Matériau</th><th>Couleur</th><th>Épaisseur</th><th>Finition</th><th style="width:180px;text-align:right">Prix HT / m²</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td>Granit</td><td class="muted">Toutes</td><td>2 cm</td><td class="muted">Toutes</td><td><label><span style="position:absolute;left:-9999px">Prix</span><input class="in chg" value="310,00 €"></label><div style="font-size:12px;color:#92400e;margin-top:2px">avant : 300,00 €</div></td><td><button class="btn btn-g" aria-label="Supprimer la règle">✕</button></td></tr>
+<tr><td>Granit</td><td class="muted">Toutes</td><td>3 cm</td><td class="muted">Toutes</td><td><input class="in" aria-label="Prix" value="382,00 €"></td><td><button class="btn btn-g" aria-label="Supprimer la règle">✕</button></td></tr>
+<tr><td>Grès</td><td class="muted">Toutes</td><td>2 cm</td><td class="muted">Toutes</td><td><input class="in" aria-label="Prix" value="310,00 €"></td><td><button class="btn btn-g" aria-label="Supprimer la règle">✕</button></td></tr>
+<tr><td>Céramique</td><td>Perla Avorio</td><td>2 cm</td><td class="muted">Toutes</td><td><input class="in" aria-label="Prix" placeholder="À saisir"></td><td><button class="btn btn-g" aria-label="Supprimer la règle">✕</button></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Options · prix unitaires</h2><button class="btn btn-o">+ Ajouter une option</button></div>
+<div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
+<table class="tbl">
+<thead><tr><th style="width:100%">Option</th><th style="white-space:nowrap">Unité</th><th style="width:180px;text-align:right">Prix HT</th></tr></thead>
+<tbody>
+<tr><td>Chants droits avec petits chanfreins</td><td>ml</td><td><input class="in" aria-label="Prix" value="30,00 €"></td></tr>
+<tr><td>Rainure d'égouttoir fraisée</td><td>rainure</td><td><input class="in" aria-label="Prix" value="24,00 €"></td></tr>
+<tr><td>Découpe pour cuve par-dessous</td><td>pièce</td><td><input class="in" aria-label="Prix" value="240,00 €"></td></tr>
+<tr><td>Découpe pour cuve par-dessus</td><td>pièce</td><td><input class="in" aria-label="Prix" value="160,00 €"></td></tr>
+<tr><td>Découpe plaque de cuisson</td><td>pièce</td><td><input class="in" aria-label="Prix" value="160,00 €"></td></tr>
+<tr><td>Découpe plaque de cuisson à fleur</td><td>pièce</td><td><input class="in" aria-label="Prix" value="320,00 €"></td></tr>
+<tr><td>Découpe à 45°</td><td>ml</td><td><input class="in" aria-label="Prix" placeholder="À saisir"></td></tr>
+<tr><td>Perçages (robinet, savon, vidage, prise)</td><td>pièce</td><td><input class="in" aria-label="Prix" value="24,00 €"></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+<h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Aperçu de l'impact</h2>
+<label class="lbl" style="max-width:360px">Devis d'exemple<select class="in"><option>DE2601025 · Granit 2 cm · 2,851 m²</option></select></label>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+<div><div class="muted">Version en vigueur</div><div style="font-size:18px;font-weight:600">1 979,35 € HT</div></div>
+<div><div class="muted">Brouillon</div><div style="font-size:18px;font-weight:600">2 007,86 € HT</div></div>
+<div><div class="muted">Écart</div><div style="font-size:18px;font-weight:600;color:#92400e">+ 28,51 €</div></div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Secteurs" aria-label="E9 — Secteurs de pose">
+<h2 class="ecran-titre">E9 — Secteurs de pose</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="color:#71717a;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="font-weight:500;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+<nav class="side" aria-label="Administration" style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
+<a href="#ecran-Utilisateurs">Utilisateurs</a><a href="#ecran-Catalogue">Catalogue</a><a href="#ecran-Tarifs">Tarifs</a><a href="#ecran-Secteurs" class="on">Secteurs de pose</a><a href="#ecran-Parametres">Paramètres</a><a href="#ecran-Transferts">Transferts Sage</a><a href="#ecran-Journal">Journal</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600;flex:1">Secteurs de pose</h1>
+<button class="btn btn-p">+ Ajouter un secteur</button>
+</div>
+<div class="card" style="padding:0;overflow-x:auto">
+<table class="tbl">
+<thead><tr><th style="width:100%">Secteur</th><th style="width:180px">Prix de pose HT (déplacement inclus)</th><th>Statut</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td><input class="in" aria-label="Nom du secteur" value="Mulhouse et alentours"></td><td><input class="in" aria-label="Prix" value="550,00 €"></td><td><span class="badge" style="background:#f0fdf4;color:#166534">Actif</span></td><td style="white-space:nowrap"><a href="#archiver" class="muted">Archiver</a></td></tr>
+<tr><td><input class="in" aria-label="Nom du secteur" value="Colmar et alentours"></td><td><input class="in" aria-label="Prix" value="650,00 €"></td><td><span class="badge" style="background:#f0fdf4;color:#166534">Actif</span></td><td style="white-space:nowrap"><a href="#archiver" class="muted">Archiver</a></td></tr>
+<tr><td><input class="in" aria-label="Nom du secteur" value="Strasbourg et alentours"></td><td><input class="in" aria-label="Prix" value="750,00 €"></td><td><span class="badge" style="background:#f0fdf4;color:#166534">Actif</span></td><td style="white-space:nowrap"><a href="#archiver" class="muted">Archiver</a></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:12px"><button class="btn btn-o">Annuler</button><button class="btn btn-p">Enregistrer</button></div>
+</main>
+</div>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Transferts" aria-label="E10 — Transferts Sage">
+<h2 class="ecran-titre">E10 — Transferts Sage</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="color:#71717a;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="font-weight:500;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+<nav class="side" aria-label="Administration" style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
+<a href="#ecran-Utilisateurs">Utilisateurs</a><a href="#ecran-Catalogue">Catalogue</a><a href="#ecran-Tarifs">Tarifs</a><a href="#ecran-Secteurs">Secteurs de pose</a><a href="#ecran-Parametres">Paramètres</a><a href="#ecran-Transferts" class="on">Transferts Sage</a><a href="#ecran-Journal">Journal</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600;flex:1">Transferts Sage</h1>
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:14px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#16a34a"></span>Agent Sage connecté · dernier contact il y a 12 s</span>
+</div>
+<div role="tablist" style="display:inline-flex;gap:4px;background:#f4f4f5;padding:4px;border-radius:8px;align-self:flex-start">
+<button class="tab" role="tab">Tous</button><button class="tab" role="tab">En attente (1)</button><button class="tab on" role="tab" aria-selected="true">En erreur (1)</button><button class="tab" role="tab">Synchronisés</button>
+</div>
+<div class="card" style="padding:0;overflow-x:auto">
+<table class="tbl">
+<thead><tr><th>Devis</th><th>Révision</th><th>Demandé le</th><th>Statut</th><th>Réf. Sage</th><th style="width:100%">Message</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap">M. NOM Prénom<div class="muted">par [Partenaire A]</div></td><td>A</td><td style="white-space:nowrap">28/11/2026 16:02</td><td><span class="badge" style="background:#fef2f2;color:#b91c1c">En erreur</span></td><td class="muted">—</td><td>[Message d'erreur renvoyé par Sage, en clair pour l'utilisateur]</td><td><div style="display:flex;gap:12px;align-items:center;justify-content:flex-end;white-space:nowrap"><button class="btn btn-o" style="height:30px">Relancer</button><a href="#ecran-Editeur" style="font-weight:500">Voir le devis</a></div></td></tr>
+<tr><td style="white-space:nowrap">Mme NOM Prénom<div class="muted">par Cyrille &amp; Léa</div></td><td>A</td><td style="white-space:nowrap">02/12/2026 10:41</td><td><span class="badge" style="background:#fff7ed;color:#9a3412">En attente</span></td><td class="muted">—</td><td class="muted">En file, en attente de l'agent.</td><td><div style="display:flex;gap:12px;align-items:center;justify-content:flex-end;white-space:nowrap;min-height:30px"><a href="#ecran-Editeur" style="font-weight:500">Voir le devis</a></div></td></tr>
+<tr><td style="white-space:nowrap">SCI NOM<div class="muted">par Cyrille &amp; Léa</div></td><td>A</td><td style="white-space:nowrap">26/11/2026 09:15</td><td><span class="badge" style="background:#f0fdf4;color:#166534">Synchronisé</span></td><td>DE2601068</td><td class="muted">—</td><td><div style="display:flex;gap:12px;align-items:center;justify-content:flex-end;white-space:nowrap;min-height:30px"><a href="#ecran-Editeur" style="font-weight:500">Voir le devis</a></div></td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Journal" aria-label="E11 — Journal">
+<h2 class="ecran-titre">E11 — Journal</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="color:#71717a;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="font-weight:500;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+<nav class="side" aria-label="Administration" style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
+<a href="#ecran-Utilisateurs">Utilisateurs</a><a href="#ecran-Catalogue">Catalogue</a><a href="#ecran-Tarifs">Tarifs</a><a href="#ecran-Secteurs">Secteurs de pose</a><a href="#ecran-Parametres">Paramètres</a><a href="#ecran-Transferts">Transferts Sage</a><a href="#ecran-Journal" class="on">Journal</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600;flex:1">Journal</h1>
+<button class="btn btn-o">Exporter</button>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<label><span style="position:absolute;left:-9999px">Utilisateur</span><select class="in" style="width:200px"><option>Tous les utilisateurs</option></select></label>
+<label><span style="position:absolute;left:-9999px">Type d'action</span><select class="in" style="width:200px"><option>Toutes les actions</option><option>Tarifs</option><option>Droits</option><option>Paramètres</option><option>Devis</option></select></label>
+<label><span style="position:absolute;left:-9999px">Période</span><select class="in" style="width:180px"><option>30 derniers jours</option></select></label>
+</div>
+<div class="card" style="padding:0;overflow-x:auto">
+<table class="tbl">
+<thead><tr><th>Date</th><th>Utilisateur</th><th>Type</th><th style="width:100%">Action</th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap">03/12/2026 18:02</td><td style="white-space:nowrap">Cyrille &amp; Léa</td><td><span class="badge">Tarifs</span></td><td>Granit 2 cm : 300,00 € → 310,00 € / m² (brouillon)</td></tr>
+<tr><td style="white-space:nowrap">03/12/2026 17:40</td><td style="white-space:nowrap">Cyrille &amp; Léa</td><td><span class="badge">Paramètres</span></td><td>Conditions de paiement modifiées <a href="#diff" style="font-weight:500">Voir l'écart</a></td></tr>
+<tr><td style="white-space:nowrap">02/12/2026 10:41</td><td style="white-space:nowrap">Cyrille &amp; Léa</td><td><span class="badge">Devis</span></td><td>Devis Mme NOM Prénom émis, transfert vers Sage demandé</td></tr>
+<tr><td style="white-space:nowrap">01/12/2026 15:12</td><td style="white-space:nowrap">[Partenaire A]</td><td><span class="badge">Devis</span></td><td>Devis M. NOM Prénom supprimé (masqué, conservé en base)</td></tr>
+<tr><td style="white-space:nowrap">30/11/2026 09:05</td><td style="white-space:nowrap">Cyrille &amp; Léa</td><td><span class="badge">Droits</span></td><td>[Partenaire B] : Actif → Désactivé</td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+</div>
+</div>
+</section>
+<section class="ecran" id="ecran-Parametres" aria-label="E12 — Paramètres">
+<h2 class="ecran-titre">E12 — Paramètres</h2>
+<div class="ecran-cadre">
+<div style="background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="#ecran-Main" style="color:#71717a;text-decoration:none">Devis</a><a href="#ecran-Utilisateurs" style="font-weight:500;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+<nav class="side" aria-label="Administration" style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
+<a href="#ecran-Utilisateurs">Utilisateurs</a><a href="#ecran-Catalogue">Catalogue</a><a href="#ecran-Tarifs">Tarifs</a><a href="#ecran-Secteurs">Secteurs de pose</a><a href="#ecran-Parametres" class="on">Paramètres</a><a href="#ecran-Transferts">Transferts Sage</a><a href="#ecran-Journal">Journal</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600;flex:1">Paramètres</h1>
+<button class="btn btn-o">Aperçu du PDF</button><button class="btn btn-p">Enregistrer</button>
+</div>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Société</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label class="lbl">Raison sociale<input class="in" value="Marbrerie FRIESS"></label>
+<label class="lbl">SIRET<input class="in" value="301 483 020 00014"></label>
+</div>
+<label class="lbl">Adresses (en-tête et pied de page)<textarea class="in" rows="2">Bureaux / Expo : 65-69 rue Lefèbvre - 68100 MULHOUSE
+Bureaux / Expo : 123A rue du Dr Albert Schweitzer - 68270 WITTENHEIM - Atelier : 267 rue des Romains - 68200 MULHOUSE</textarea></label>
+<label class="lbl">Mentions légales et coordonnées bancaires<textarea class="in" rows="3">Tél. 03 89 45 35 91 - granit@friess.fr - www.marbrerie-friess.fr
+SARL au capital de 46 000 € - Code APE 2370 Z - R.C. 74 B 228 - N° TVA intracommunautaire FR 23 301 483 020
+[Coordonnées bancaires]</textarea></label>
+<div style="display:flex;align-items:center;gap:12px;font-size:14px"><div style="width:96px;height:48px;border:1px dashed #d4d4d8;border-radius:8px;display:flex;align-items:center;justify-content:center" class="muted">Logo</div><button class="btn btn-o">Changer le logo</button></div>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Document de devis</h2>
+<label class="lbl">Validité<input class="in" value="Devis valable 1 mois à partir de la date de réception du devis."></label>
+<label class="lbl">Conditions de paiement<textarea class="in" rows="5">Nous vous remercions vivement de nous avoir consulté et nous restons à votre entière disposition pour répondre à toute question concernant ce devis. Si vous désirez nous confirmer votre accord, nous vous remercions de bien vouloir nous faire parvenir un acompte de 50 %, la copie du devis signée « Bon pour commande ».
+Un complément d'acompte de 30 % sera à verser au moment de la livraison de la commande et le solde à la fin des travaux.</textarea></label>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div style="display:flex;flex-direction:column;gap:6px"><label class="lbl">Nom du fichier PDF<input class="in" value="Devis_{CLIENT}_{REF}_{AAAAMMJJ}.pdf" aria-describedby="vars-fichier"></label><div id="vars-fichier" class="muted" style="font-size:12px;line-height:1.6">Variables disponibles :<br><code>{CLIENT}</code> nom du client<br><code>{REF}</code> référence Sage (vide avant le transfert)<br><code>{AAAAMMJJ}</code> date du devis, ex. 20261203</div></div>
+<label class="lbl">Texte de fin de désignation<input class="in" value="Prise de mesure incluse."></label>
+</div>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Saisie et TVA</h2>
+<fieldset style="border:0;padding:0;margin:0;display:flex;gap:20px;align-items:center;font-size:14px"><legend style="font-weight:500;padding:0;margin-bottom:8px">Unité des cotes</legend><label class="chk"><input type="radio" name="u" checked> Centimètres</label><label class="chk"><input type="radio" name="u"> Mètres</label></fieldset>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label class="lbl">Taux de TVA proposés<input class="in" value="10 %, 20 %"></label>
+<label class="lbl">Taux par défaut<select class="in"><option>10 %</option><option>20 %</option></select></label>
+</div>
+<label class="chk"><input type="checkbox" checked> Autoriser un taux personnalisé</label>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Sage 100</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label class="lbl">Code de l'article générique<input class="in" placeholder="Code article Sage"></label>
+<label class="lbl">Lignes envoyées à Sage<select class="in"><option>Une ligne par produit complet</option><option>Une ligne par poste</option></select></label>
+</div>
+</section>
+</main>
+</div>
+</div>
+</div>
+</section>
+<script>
+(function () {
+  var names = ['Type', 'Fournisseur', 'Pierre et finition', 'Pièces', 'Options', 'Vérification'];
+  var opts = [
+    ['Découpe pour cuve par-dessous', 24000, 1], ['Découpe pour cuve par-dessus', 16000, 0],
+    ['Découpe plaque de cuisson', 16000, 1], ['Découpe plaque de cuisson à fleur', 32000, 0],
+    ['Perçage robinet / mitigeur Ø 35', 2400, 1],
+    ['Perçage distributeur de savon Ø 25', 2400, 0], ['Perçage prise / interrupteur Ø 68', 2400, 0],
+    ["Rainure d'égouttoir (granit)", 2400, 0], ['Découpe à 45° (ml)', 0, 0]
+  ];
+  var step = 4;
+  var base = 'height:28px;padding:0 10px;border-radius:999px;font-size:12px;';
+  function fmt(c) { return (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function render() {
+    var nav = document.getElementById('steps');
+    nav.innerHTML = '';
+    names.forEach(function (n, i) {
+      var k = i + 1, b = document.createElement('button');
+      b.className = 'btn';
+      b.textContent = k + ' ' + n + (k < step ? ' ✓' : '');
+      b.setAttribute('style', base + (k === step ? 'background:#18181b;color:#fafafa' : k < step ? 'background:#f4f4f5;color:#09090b' : 'background:#fff;color:#09090b;border-color:#e4e4e7'));
+      if (k === step) b.setAttribute('aria-current', 'step');
+      b.onclick = function () { step = k; render(); };
+      nav.appendChild(b);
+    });
+    document.querySelectorAll('[data-step]').forEach(function (el) {
+      el.style.display = Number(el.getAttribute('data-step')) === step ? '' : 'none';
+    });
+    var list = document.getElementById('opts');
+    list.innerHTML = '';
+    var total = 0;
+    opts.forEach(function (o, i) {
+      total += o[1] * o[2];
+      var row = document.createElement('div');
+      row.className = 'opt';
+      row.innerHTML = '<span style="flex:1"></span><span class="muted" style="width:90px;text-align:right"></span>' +
+        '<div role="group" aria-label="Quantité" style="display:flex;align-items:center;border:1px solid #e4e4e7;border-radius:8px;overflow:hidden">' +
+        '<button class="btn btn-g" style="height:34px;width:34px;padding:0;justify-content:center;border-radius:0" aria-label="Diminuer">−</button>' +
+        '<span style="min-width:32px;text-align:center;font-weight:500"></span>' +
+        '<button class="btn btn-g" style="height:34px;width:34px;padding:0;justify-content:center;border-radius:0" aria-label="Augmenter">+</button></div>';
+      var spans = row.querySelectorAll('span');
+      spans[0].textContent = o[0];
+      spans[1].textContent = o[1] ? fmt(o[1]) + ' €' : 'prix à définir';
+      spans[2].textContent = o[2];
+      var btns = row.querySelectorAll('button');
+      btns[0].onclick = function () { o[2] = Math.max(0, o[2] - 1); render(); };
+      btns[1].onclick = function () { o[2] += 1; render(); };
+      list.appendChild(row);
+    });
+    var withOptions = step >= 5;
+    document.getElementById('estimate').textContent = withOptions ? fmt(100535 + total) + ' € HT' : '1 005,35 € HT';
+    document.getElementById('estimateNote').textContent = withOptions ? 'Pièces, chants et options. Pose ajoutée au niveau du devis.' : "Pièces valides et chants. Options à l'étape suivante.";
+    document.getElementById('nextLabel').textContent = step >= 6 ? 'Terminer' : 'Suivant : ' + names[step];
+  }
+  document.getElementById('prev').onclick = function () { step = Math.max(1, step - 1); render(); };
+  document.getElementById('next').onclick = function () { step = Math.min(6, step + 1); render(); };
+  document.getElementById('restart').onclick = function () { step = 1; render(); };
+  render();
+})();
+</script>
+</body>
+</html>

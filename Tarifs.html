@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration — Tarifs — Marbrerie FRIESS (maquette)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Geist,system-ui,sans-serif;color:#09090b}
+a{color:#09090b}a:hover{color:#3f3f46}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.btn-p,a.btn-p:hover{background:#18181b;color:#fafafa}.btn-o,a.btn-o:hover{background:#fff;color:#09090b;border-color:#e4e4e7}.btn-g{background:transparent;color:#09090b}
+.in{height:34px;box-sizing:border-box;border:1px solid #e4e4e7;border-radius:8px;padding:0 10px;font:14px Geist,system-ui,sans-serif;color:#09090b;background:#fff;width:100%}
+.tbl td .in{min-width:160px;text-align:right}
+.in.chg{border-color:#f59e0b;background:#fffbeb}
+.lbl{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
+.card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;box-sizing:border-box}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-weight:500;color:#71717a;padding:10px 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap}.tbl td{padding:8px 12px;border-bottom:1px solid #f4f4f5}
+.side a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:#3f3f46}.side a.on{background:#f4f4f5;color:#09090b;font-weight:500}
+.muted{color:#71717a}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;background:#fafafa">
+<header style="display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;border-bottom:1px solid #e4e4e7;flex-wrap:wrap">
+<strong style="font-size:16px">Marbrerie FRIESS</strong>
+<nav style="display:flex;gap:20px;font-size:14px;flex:1"><a href="Main.html" style="color:#71717a;text-decoration:none">Devis</a><a href="Utilisateurs.html" style="font-weight:500;text-decoration:none">Administration</a></nav>
+<span class="muted" style="font-size:14px">Cyrille &amp; Léa · Déconnexion</span>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:32px;box-sizing:border-box;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+<nav class="side" aria-label="Administration" style="flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:2px">
+<a href="Utilisateurs.html">Utilisateurs</a><a href="Catalogue.html">Catalogue</a><a href="Tarifs.html" class="on">Tarifs</a><a href="Secteurs.html">Secteurs de pose</a><a href="Parametres.html">Paramètres</a><a href="Transferts.html">Transferts Sage</a><a href="Journal.html">Journal</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:24px;font-weight:600">Tarifs</h1>
+<span class="badge" style="background:#fffbeb;color:#92400e">Brouillon · 1 modification</span>
+<span style="flex:1"></span>
+<button class="btn btn-o">Abandonner le brouillon</button><button class="btn btn-p">Publier la version</button>
+</div>
+<section class="card" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
+<label class="lbl" style="flex:1;min-width:220px">Version affichée<select class="in"><option>Brouillon (non publié)</option><option>Version en vigueur</option><option>Versions précédentes…</option></select></label>
+<label class="lbl" style="width:200px">Date d'effet<input class="in" placeholder="JJ/MM/AAAA"></label>
+<p class="muted" style="margin:0;font-size:14px;flex-basis:100%">Les devis déjà enregistrés gardent leurs prix. Une nouvelle version ne s'applique qu'aux nouveaux devis et aux révisions.</p>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Plan de travail · prix au m²</h2><button class="btn btn-o">+ Ajouter une règle</button></div>
+<div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
+<table class="tbl">
+<thead><tr><th>Matériau</th><th>Couleur</th><th>Épaisseur</th><th>Finition</th><th style="width:180px;text-align:right">Prix HT / m²</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td>Granit</td><td class="muted">Toutes</td><td>2 cm</td><td class="muted">Toutes</td><td><label><span style="position:absolute;left:-9999px">Prix</span><input class="in chg" value="310,00 €"></label><div style="font-size:12px;color:#92400e;margin-top:2px">avant : 300,00 €</div></td><td><button class="btn btn-g" aria-label="Supprimer la règle">✕</button></td></tr>
+<tr><td>Granit</td><td class="muted">Toutes</td><td>3 cm</td><td class="muted">Toutes</td><td><input class="in" aria-label="Prix" value="382,00 €"></td><td><button class="btn btn-g" aria-label="Supprimer la règle">✕</button></td></tr>
+<tr><td>Grès</td><td class="muted">Toutes</td><td>2 cm</td><td class="muted">Toutes</td><td><input class="in" aria-label="Prix" value="310,00 €"></td><td><button class="btn btn-g" aria-label="Supprimer la règle">✕</button></td></tr>
+<tr><td>Céramique</td><td>Perla Avorio</td><td>2 cm</td><td class="muted">Toutes</td><td><input class="in" aria-label="Prix" placeholder="À saisir"></td><td><button class="btn btn-g" aria-label="Supprimer la règle">✕</button></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Options · prix unitaires</h2><button class="btn btn-o">+ Ajouter une option</button></div>
+<div style="overflow-x:auto;border:1px solid #e4e4e7;border-radius:8px">
+<table class="tbl">
+<thead><tr><th style="width:100%">Option</th><th style="white-space:nowrap">Unité</th><th style="width:180px;text-align:right">Prix HT</th></tr></thead>
+<tbody>
+<tr><td>Chants droits avec petits chanfreins</td><td>ml</td><td><input class="in" aria-label="Prix" value="30,00 €"></td></tr>
+<tr><td>Rainure d'égouttoir fraisée</td><td>rainure</td><td><input class="in" aria-label="Prix" value="24,00 €"></td></tr>
+<tr><td>Découpe pour cuve par-dessous</td><td>pièce</td><td><input class="in" aria-label="Prix" value="240,00 €"></td></tr>
+<tr><td>Découpe pour cuve par-dessus</td><td>pièce</td><td><input class="in" aria-label="Prix" value="160,00 €"></td></tr>
+<tr><td>Découpe plaque de cuisson</td><td>pièce</td><td><input class="in" aria-label="Prix" value="160,00 €"></td></tr>
+<tr><td>Découpe plaque de cuisson à fleur</td><td>pièce</td><td><input class="in" aria-label="Prix" value="320,00 €"></td></tr>
+<tr><td>Découpe à 45°</td><td>ml</td><td><input class="in" aria-label="Prix" placeholder="À saisir"></td></tr>
+<tr><td>Perçages (robinet, savon, vidage, prise)</td><td>pièce</td><td><input class="in" aria-label="Prix" value="24,00 €"></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="card" style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+<h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Aperçu de l'impact</h2>
+<label class="lbl" style="max-width:360px">Devis d'exemple<select class="in"><option>DE2601025 · Granit 2 cm · 2,851 m²</option></select></label>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+<div><div class="muted">Version en vigueur</div><div style="font-size:18px;font-weight:600">1 979,35 € HT</div></div>
+<div><div class="muted">Brouillon</div><div style="font-size:18px;font-weight:600">2 007,86 € HT</div></div>
+<div><div class="muted">Écart</div><div style="font-size:18px;font-weight:600;color:#92400e">+ 28,51 €</div></div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>
